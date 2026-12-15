@@ -51,7 +51,7 @@ REACT_NATIVE_PACKAGER_HOSTNAME=192.168.x.x npx expo start
 
 ## 4. `Port 8081 is being used by another process`
 
-Not an error. Another program uses port 8081. Answer **yes** and Expo uses **8082**.
+Not an error. On this computer the Docker container `bytro_php` (another project) uses 8081. Answer **yes** and Expo uses **8082**, or start with `npm start` / `npm run tunnel`, which always use 8082. See *Ports* in [start-project.md](start-project.md#ports).
 
 ## 5. Web works (`http://localhost:8082`) but the phone does not
 
@@ -61,10 +61,27 @@ Normal when the network blocks the phone: the browser is on the same computer, t
 
 Update Expo Go from the store. This project uses **Expo SDK 58**.
 
+## 7. Web shows `ERROR ... fetchThenEvalJs.js ... return eval(body)`
+
+**What it means:** the browser tab was opened **before** files changed (code edited, or a package installed into `node_modules` while the server was running). The old tab loaded a new piece of code that does not fit its old code. Your code is usually fine.
+
+**Fix:**
+
+1. Hard refresh the browser: `Ctrl + Shift + R`.
+2. Still there? Stop the server (`Ctrl + C`) and start it with a clean cache:
+
+   ```bash
+   npx expo start --tunnel --port 8082 --clear
+   ```
+
+## 8. Web shows a red badge *"A tree hydrated but some attributes ..."*
+
+Only a warning, only on web. The web page is built first on the server (which does not know if you use dark mode) and then in the browser (which does), so colours from `useColorScheme()` can differ. It does not affect the phone app.
+
 ## Checklist when the QR scan fails
 
 - [ ] Logged in: `npx expo whoami`
-- [ ] Started with `npx expo start --tunnel`
+- [ ] Started with `npm run tunnel`
 - [ ] QR address looks like `exp://xxxx.exp.direct`
 - [ ] Expo Go updated and fully restarted before scanning
 - [ ] Still failing? Copy the exact error from the phone and the `exp://...` line from the terminal
