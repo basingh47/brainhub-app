@@ -7,7 +7,7 @@ Mobile app for BrainHub (tasks and routines, health and exercise, personal finan
 ```bash
 npm install
 npx expo login
-npx expo start --tunnel
+npm run tunnel       # Expo on port 8082, through a tunnel
 ```
 
 Scan the QR code with **Expo Go**.

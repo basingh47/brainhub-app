@@ -19,14 +19,23 @@ npx expo login       # log in with your Expo account
 npx expo whoami      # check: shows your username
 ```
 
+## Every day vs. one time
+
+| When | What |
+|---|---|
+| **Every day** | `npm run tunnel`, then scan the QR code with Expo Go, then code and save |
+| After `git pull` changed `package.json`, or a new package | `npm install` |
+| Only if `npx expo whoami` says you are not logged in | `npx expo login` |
+| One time only (done) | `create-expo-app`, install Expo Go, create the Expo account |
+
 ## Every day: start the app
 
 ```bash
 cd brainhub-app
-npx expo start --tunnel
+npm run tunnel
 ```
 
-- If it says **`Port 8081 is being used by another process`**, answer **yes** to use **8082**. Another program on this computer uses 8081; that is fine.
+`npm run tunnel` runs `expo start --tunnel --port 8082` (see `scripts` in `package.json`), so you never get the port question.
 - A **QR code** appears. Scan it:
   - **Android:** open Expo Go and tap *Scan QR code*.
   - **iPhone:** use the Camera app.
@@ -39,7 +48,22 @@ On this computer the phone cannot download the app straight from the computer's 
 Without a tunnel (only works when the phone can reach the computer directly):
 
 ```bash
-npx expo start
+npm start            # = expo start --port 8082
+```
+
+## Ports
+
+| Port | Used by | Notes |
+|---|---|---|
+| **8082** | **BrainHub app** (Expo / Metro server) | Fixed in `package.json` scripts. Web version: http://localhost:8082 |
+| 8081 | Not us: Docker container `bytro_php` (another project) | Expo's default port, so plain `npx expo start` asks *"Use port 8082 instead?"*. Answer **yes**, or use the npm scripts above |
+| 8000 | BrainHub web (Laravel, Sail) | The API the app will call later |
+
+Check what uses a port:
+
+```bash
+ss -ltnp | grep 8081
+docker ps --format '{{.Names}} {{.Ports}}' | grep 8081
 ```
 
 ## Keys in the terminal
@@ -47,6 +71,7 @@ npx expo start
 | Key | Does |
 |---|---|
 | `r` | Reload the app |
+| `Shift + r` (or restart with `--clear`) | Rebuild without the cache |
 | `w` | Open the web version in the browser (`http://localhost:8082`) |
 | `j` | Open the debugger |
 | `Ctrl + C` | Stop the server |
