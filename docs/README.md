@@ -1,0 +1,6 @@
+# Docs
+
+| Folder | Use for |
+|---|---|
+| [setup/development/](setup/development/README.md) | Running the app locally: start, ports, Expo Go, QR/tunnel problems |
+| [setup/build/](setup/build/README.md) | Building the app with EAS: APK for Android |
