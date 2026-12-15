@@ -1,98 +1,87 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Image } from 'expo-image';
+import { StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+// Same brand colours as the website (brainhub-web/resources/css/app.css)
+const brand = {
+  ink: '#1E1B4B',
+  task: '#4F46E5',
+  health: '#E11D48',
+  money: '#059669',
+};
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+// The three areas of BrainHub, shown as coloured dots under the title
+const features = [
+  { label: 'Daily routine', color: brand.task },
+  { label: 'Health', color: brand.health },
+  { label: 'Finance', color: brand.money },
+];
 
 export default function HomeScreen() {
+  const isDark = useColorScheme() === 'dark';
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={[styles.screen, { backgroundColor: isDark ? '#020617' : '#F8FAFC' }]}>
+      <Image source={require('@/assets/images/brainhub-logo.png')} style={styles.logo} />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Text style={styles.title}>
+        <Text style={{ color: isDark ? '#CBD5E1' : '#334155' }}>Brain</Text>
+        <Text style={[styles.bold, { color: isDark ? '#FFFFFF' : brand.ink }]}>Hub</Text>
+      </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Text style={styles.comingSoon}>Coming soon</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <View style={styles.features}>
+        {features.map((feature) => (
+          <View key={feature.label} style={styles.feature}>
+            <View style={[styles.dot, { backgroundColor: feature.color }]} />
+            <Text style={{ color: isDark ? '#94A3B8' : '#475569' }}>{feature.label}</Text>
+          </View>
+        ))}
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    gap: 24,
+    paddingHorizontal: 24,
+  },
+  logo: {
+    width: 120,
+    height: 120,
   },
   title: {
-    textAlign: 'center',
+    fontSize: 48,
   },
-  code: {
+  bold: {
+    fontWeight: '700',
+  },
+  comingSoon: {
+    fontSize: 16,
+    fontWeight: '500',
+    letterSpacing: 5,
     textTransform: 'uppercase',
+    color: '#64748B',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  features: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 20,
+  },
+  feature: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
 });
