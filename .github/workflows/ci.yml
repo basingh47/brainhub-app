@@ -1,0 +1,55 @@
+name: CI
+
+# When it runs:
+#  - every push to develop
+#  - every pull request into main (this is the check branch protection waits for)
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [main]
+
+# A newer push to the same branch/PR cancels the older run (saves minutes)
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      # Exact versions from package-lock.json (like composer install from composer.lock)
+      - name: Install packages
+        run: npm ci
+
+      # ---------- Checks ----------
+      - name: Lint (ESLint)
+        run: npx expo lint
+
+      - name: Type check (TypeScript)
+        run: npx tsc --noEmit
+
+      # Checks app.json and that every package matches the Expo SDK version
+      - name: Expo doctor
+        run: npx expo-doctor
+
+      # Builds the JavaScript bundle the APK would contain: catches import/bundling
+      # errors here, before a (limited) EAS build is spent on them. Nothing is uploaded.
+      - name: Bundle check (Android)
+        run: npx expo export --platform android --output-dir dist-ci
+
+      # Fails only on high/critical issues; the moderate ones in Expo's build tools are known
+      - name: Security audit (npm)
+        run: npm audit --audit-level=high
