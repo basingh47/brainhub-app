@@ -38,8 +38,12 @@ jobs:
       - name: Lint (ESLint)
         run: npx expo lint
 
+      # expo-env.d.ts is git-ignored: `expo start` creates it locally. It loads Expo's types
+      # (e.g. that `import '@/global.css'` is allowed), so CI must create it before tsc.
       - name: Type check (TypeScript)
-        run: npx tsc --noEmit
+        run: |
+          echo '/// <reference types="expo/types" />' > expo-env.d.ts
+          npx tsc --noEmit
 
       # Checks app.json and that every package matches the Expo SDK version
       - name: Expo doctor

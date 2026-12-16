@@ -30,6 +30,19 @@ GitHub repo → **Actions** tab, or the ✅ / ❌ next to a commit or PR. Click 
 
 Run the same command locally (table above), fix it, commit, and push again.
 
+### Passes locally but fails in CI?
+
+CI starts from a **fresh clone**: files that are git-ignored or created by `expo start` do not exist there.
+
+Example we hit: `tsc` failed in CI with `Cannot find module or type declarations for side-effect import of '@/global.css'`. The reason: `expo-env.d.ts` (which loads Expo's types) is git-ignored and only created by `expo start`. The type-check step now creates it first.
+
+To reproduce a CI failure locally, test a clean copy of the last commit:
+
+```bash
+mkdir /tmp/ci-copy && git archive HEAD | tar -x -C /tmp/ci-copy
+cd /tmp/ci-copy && npm ci && npx tsc --noEmit
+```
+
 ## Hooks vs. CI
 
 | | Git hooks | CI |
