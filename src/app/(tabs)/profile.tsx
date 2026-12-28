@@ -6,13 +6,18 @@ import { useSession } from '@/context/session';
 
 export default function ProfileScreen() {
   const colors = useBrandColors();
-  const { email, logOut } = useSession();
+  const { user, logOut } = useSession();
 
   return (
     <Screen title="Profile">
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <Text style={[styles.label, { color: colors.muted }]}>Name</Text>
+        <Text style={[styles.value, { color: colors.text }]}>{user?.name}</Text>
+      </View>
+
+      <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Text style={[styles.label, { color: colors.muted }]}>Email</Text>
-        <Text style={[styles.value, { color: colors.text }]}>{email}</Text>
+        <Text style={[styles.value, { color: colors.text }]}>{user?.email}</Text>
       </View>
 
       <Pressable

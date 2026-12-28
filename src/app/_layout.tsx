@@ -1,7 +1,11 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider } from 'expo-router';
+import { useEffect } from 'react';
 
 import { SessionProvider, useSession } from '@/context/session';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+
+// Keep the splash screen until we know if someone is logged in (no flash of the login screen)
+SplashScreen.preventAutoHideAsync();
 
 // The frame around every page: light/dark theme + the login session.
 export default function RootLayout() {
@@ -18,7 +22,14 @@ export default function RootLayout() {
 
 // Logged out: only the login screen. Logged in: only the tabs.
 function RootNavigator() {
-  const isLoggedIn = useSession().email !== null;
+  const { isLoading, user } = useSession();
+  const isLoggedIn = user !== null;
+
+  useEffect(() => {
+    if (!isLoading) SplashScreen.hide();
+  }, [isLoading]);
+
+  if (isLoading) return null;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

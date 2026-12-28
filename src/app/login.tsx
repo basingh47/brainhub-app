@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBrandColors } from '@/constants/brand';
 import { useSession } from '@/context/session';
+import { ApiError } from '@/lib/api';
 
 export default function LoginScreen() {
   const colors = useBrandColors();
@@ -12,14 +13,23 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isSending, setIsSending] = useState(false);
 
-  function handleLogin() {
+  async function handleLogin() {
+    if (isSending) return;
     if (!email.trim() || !password) {
       setError('Enter your email and password.');
       return;
     }
-    // Fake for now: the password is not checked. The tabs open by themselves (see _layout.tsx).
-    logIn(email.trim());
+
+    setError('');
+    setIsSending(true);
+    try {
+      await logIn(email.trim(), password); // the tabs then open by themselves (see _layout.tsx)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Something went wrong. Please try again.');
+    }
+    setIsSending(false);
   }
 
   const inputStyle = [styles.input, { color: colors.text, borderColor: colors.border }];
@@ -65,8 +75,9 @@ export default function LoginScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={handleLogin}
-          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
-          <Text style={styles.buttonText}>Log in</Text>
+          disabled={isSending}
+          style={({ pressed }) => [styles.button, (pressed || isSending) && styles.buttonPressed]}>
+          <Text style={styles.buttonText}>{isSending ? 'Logging in…' : 'Log in'}</Text>
         </Pressable>
       </KeyboardAvoidingView>
     </SafeAreaView>

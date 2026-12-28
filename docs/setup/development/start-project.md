@@ -15,6 +15,7 @@ The BrainHub app is an **Expo** (React Native + TypeScript) app. While developin
 ```bash
 cd brainhub-app
 npm install          # downloads packages into node_modules
+cp .env.example .env # then set your computer's Wi-Fi address in it
 npx expo login       # log in with your Expo account
 npx expo whoami      # check: shows your username
 ```
@@ -57,7 +58,7 @@ npm start            # = expo start --port 8082
 |---|---|---|
 | **8082** | **BrainHub app** (Expo / Metro server) | Fixed in `package.json` scripts. Web version: http://localhost:8082 |
 | 8081 | Not us: Docker container `bytro_php` (another project) | Expo's default port, so plain `npx expo start` asks *"Use port 8082 instead?"*. Answer **yes**, or use the npm scripts above |
-| 8000 | BrainHub web (Laravel, Sail) | The API the app will call later |
+| 8000 | BrainHub web (Laravel, Sail) | The API the app calls. Address: `EXPO_PUBLIC_API_URL` in `.env` |
 
 Check what uses a port:
 
@@ -80,6 +81,13 @@ docker ps --format '{{.Names}} {{.Ports}}' | grep 8081
 
 - Screens live in `src/app/` (every file there is a screen).
 - Save a file and the phone updates by itself.
+
+## The API address (`.env`)
+
+Login needs `brainhub-web` running and `EXPO_PUBLIC_API_URL=http://192.168.x.x:8000/api` in `.env`. After changing it, fully reload the app.
+
+- **Tunnel mode only carries the app code**, not the API: the phone must be on the same Wi-Fi and reach port 8000. Test it by opening `http://192.168.x.x:8000/up` in the phone's browser.
+- `.env` is not in git and EAS builds skip it: before building an APK, set `EXPO_PUBLIC_API_URL` to the live `https://` address in the EAS environment variables.
 
 ## Note: `localhost` is only your computer
 
