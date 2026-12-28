@@ -17,7 +17,7 @@ export default function TodayScreen() {
   const today = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   const cards = [
-    { href: '/tasks', title: "Today's tasks", text: 'No tasks yet.', color: colors.task },
+    { href: '/tasks', title: "Today's tasks", text: 'See, add and tick off your tasks.', color: colors.task },
     { href: '/routine', title: 'Routine', text: 'Your habits for today will show here.', color: colors.routine },
     { href: '/countdown', title: 'Coming up', text: 'The days left until your next dates will show here.', color: colors.countdown },
   ] as const;
