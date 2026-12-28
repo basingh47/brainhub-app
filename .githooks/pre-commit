@@ -1,0 +1,42 @@
+#!/bin/sh
+#
+# Runs automatically on every `git commit`.
+#   1. ESLint     - AUTO-FIXES the staged JS/TS files and re-stages them; blocks on errors it cannot fix
+#   2. TypeScript - type-checks the whole app (`tsc --noEmit`); if it fails, the commit is blocked
+#
+# One-time setup per clone:  git config core.hooksPath .githooks
+# Skip in an emergency:      git commit --no-verify
+
+# Staged JS/TS files (added, copied, modified, renamed; not deleted)
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js' '*.jsx')
+
+echo "🎨 1/2 ESLint (auto-fix)..."
+if [ -z "$STAGED" ]; then
+    echo "   No staged JS/TS files, skipping."
+else
+    if ! echo "$STAGED" | xargs npx eslint --fix; then
+        echo ""
+        echo "❌ ESLint found errors it cannot fix. Fix them, then commit again."
+        exit 1
+    fi
+
+    # Files ESLint changed now show up as unstaged changes: report and re-stage them
+    FIXED=$(echo "$STAGED" | xargs git diff --name-only --)
+    if [ -n "$FIXED" ]; then
+        echo "   ✨ ESLint fixed:"
+        echo "$FIXED" | sed 's/^/      - /'
+        echo "$FIXED" | xargs git add --
+        echo "   (fixes added to this commit)"
+    else
+        echo "   ✅ Lint clean."
+    fi
+fi
+
+echo "🔍 2/2 TypeScript (type check)..."
+if ! npx tsc --noEmit; then
+    echo ""
+    echo "❌ TypeScript found errors. Fix them, then commit again."
+    exit 1
+fi
+
+echo "✅ All checks passed, committing."
