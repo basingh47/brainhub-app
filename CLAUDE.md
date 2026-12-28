@@ -1,0 +1,41 @@
+@AGENTS.md
+
+# BrainHub app rules
+
+Phone app for BrainHub, a personal app for tasks, routines, countdowns and finance. Expo (React Native, TypeScript). All data comes from the Laravel API in the separate `brainhub-web` repo; there is no other backend.
+
+## Working with the user
+
+- The user is learning. Explain one small step at a time (what and why) in simple English, and let them write the code. Make code changes yourself only when they ask for it.
+- The user commits and pushes: suggest the commands instead of running them.
+
+## Code
+
+Read `docs/workflow/code-rules.md` before writing or reviewing code. The most important rules:
+
+- Screen → hook → feature API file → `api()`. Screens never call the API; never use `fetch` directly.
+- New feature code goes in `src/features/<name>/`. `src/app/` holds only screens and navigation. Older code is still moving there: do not move files as part of another change.
+- A feature does not import from another feature (exception: the login session).
+- No hardcoded colours: use `useBrandColors()` from `src/constants/brand.ts`, with a value for light and dark.
+- No `any`. Handle loading, empty and error states.
+- Keep it simple: no new package, abstraction or shared component without a need today.
+
+Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and report the result.
+
+## Git
+
+- Small fixes on `develop`; bigger work on a branch (`feat/<name>`, `refactor/<name>`) created from `develop` and merged back with a PR. `main` only receives PRs from `develop`. Never commit to `main`.
+- Commits and PR titles: Conventional Commits, `<type>(<optional scope>): <subject>`: imperative, lowercase, no trailing period, at most 72 characters.
+- PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash.
+- Details: `docs/workflow/git-hooks.md` (hooks, commits, PRs) and `docs/workflow/ci.md`.
+
+## Docs
+
+- Start at `docs/README.md`. Update the matching doc in the same PR as the code, and add new docs to the `README.md` index of their folder.
+- Docs about both web and app belong in the hub repo (the parent folder `BrainHub/docs/`), including the API list and the roadmap.
+
+## Never
+
+- Put secrets, tokens or personal emails in code, docs, commits or PRs. `EXPO_PUBLIC_` values are readable by anyone who has the app.
+- Commit `.env`.
+- Start an EAS build without asking: free builds are limited.
