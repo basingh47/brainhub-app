@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useBrandColors } from '@/constants/brand';
-import type { Task } from '@/hooks/use-tasks';
+import type { Task } from '@/features/tasks/use-tasks';
 
 type Props = { task: Task; onToggle: () => void; onDelete: () => void };
 

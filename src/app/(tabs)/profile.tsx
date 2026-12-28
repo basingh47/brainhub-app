@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { useBrandColors } from '@/constants/brand';
-import { useSession } from '@/context/session';
+import { useSession } from '@/features/auth/session';
 
 export default function ProfileScreen() {
   const colors = useBrandColors();

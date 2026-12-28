@@ -17,8 +17,8 @@ You log in with the same email and password as on the website, and stay logged i
 | `src/app/_layout.tsx` | Decides what you see: logged out → login screen, logged in → tabs |
 | `src/app/login.tsx` | The login form |
 | `src/app/(tabs)/profile.tsx` | Name, email, "Log out" |
-| `src/context/session.tsx` | The login session: `user`, `token`, `logIn`, `logOut`. Use it in any screen with `useSession()` |
-| `src/lib/session-storage.ts` | Saves, reads and deletes the session on the phone |
+| `src/features/auth/session.tsx` | The login session: `user`, `token`, `logIn`, `logOut`. Use it in any screen with `useSession()` |
+| `src/features/auth/session-storage.ts` | Saves, reads and deletes the session on the phone |
 | `src/lib/api.ts` | Sends every API call and turns errors into messages |
 
 - **Log in:** `POST /login` with email, password and the phone's model name. The answer (`token` and `user`) is saved on the phone, and the tabs open by themselves.

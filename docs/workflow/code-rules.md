@@ -16,15 +16,9 @@ src/
 └── constants/      colours
 ```
 
-**We are moving to this structure.** Until a file has moved, it is in the old place:
+**Still to do:** `tasks-api.ts` and `Button` do not exist yet. The API calls for tasks are still inside `use-tasks.ts`.
 
-| Now | Moves to |
-|---|---|
-| `src/context/session.tsx`, `src/lib/session-storage.ts` | `src/features/auth/` |
-| `src/hooks/use-tasks.ts`, `src/components/task-row.tsx` | `src/features/tasks/` |
-| API calls inside `use-tasks.ts` | `src/features/tasks/tasks-api.ts` |
-
-New features start in `src/features/<name>/` straight away. Delete this table when everything has moved.
+New features start in `src/features/<name>/` straight away.
 
 ## How data flows
 

@@ -22,8 +22,8 @@ The Tasks tab is your to-do list, with the same tasks as on the website.
 | File | Job |
 |---|---|
 | `src/app/(tabs)/tasks.tsx` | Draws the screen |
-| `src/components/task-row.tsx` | One task: tap and swipe |
-| `src/hooks/use-tasks.ts` | The list, and everything you can do with it |
+| `src/features/tasks/task-row.tsx` | One task: tap and swipe |
+| `src/features/tasks/use-tasks.ts` | The list, and everything you can do with it |
 
 | Action | API call |
 |---|---|

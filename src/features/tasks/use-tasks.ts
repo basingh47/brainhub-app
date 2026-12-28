@@ -2,7 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { useSession } from '@/context/session';
+import { useSession } from '@/features/auth/session';
 import { api, ApiError } from '@/lib/api';
 
 export type Task = { id: number; title: string; is_done: boolean; created_at: string };

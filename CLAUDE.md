@@ -14,7 +14,7 @@ Phone app for BrainHub, a personal app for tasks, routines, countdowns and finan
 Read `docs/workflow/code-rules.md` before writing or reviewing code. The most important rules:
 
 - Screen → hook → feature API file → `api()`. Screens never call the API; never use `fetch` directly.
-- New feature code goes in `src/features/<name>/`. `src/app/` holds only screens and navigation. Older code is still moving there: do not move files as part of another change.
+- New feature code goes in `src/features/<name>/`. `src/app/` holds only screens and navigation. Do not move files as part of another change.
 - A feature does not import from another feature (exception: the login session).
 - No hardcoded colours: use `useBrandColors()` from `src/constants/brand.ts`, with a value for light and dark.
 - No `any`. Handle loading, empty and error states.

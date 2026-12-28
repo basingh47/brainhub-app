@@ -13,9 +13,9 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { TaskRow } from '@/components/task-row';
+import { TaskRow } from '@/features/tasks/task-row';
 import { useBrandColors } from '@/constants/brand';
-import { useTasks } from '@/hooks/use-tasks';
+import { useTasks } from '@/features/tasks/use-tasks';
 
 // Design: docs/planning/daily-tasks/README.md
 export default function TasksScreen() {

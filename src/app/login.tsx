@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBrandColors } from '@/constants/brand';
-import { useSession } from '@/context/session';
+import { useSession } from '@/features/auth/session';
 import { ApiError } from '@/lib/api';
 
 export default function LoginScreen() {

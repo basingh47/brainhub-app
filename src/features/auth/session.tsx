@@ -3,7 +3,7 @@ import { createContext, use, useEffect, useState, type PropsWithChildren } from 
 import { Platform } from 'react-native';
 
 import { api, ApiError } from '@/lib/api';
-import { clearSession, loadSession, saveSession, type SavedSession, type User } from '@/lib/session-storage';
+import { clearSession, loadSession, saveSession, type SavedSession, type User } from '@/features/auth/session-storage';
 
 type Session = {
   isLoading: boolean; // true while the saved login is being read at startup
