@@ -11,15 +11,19 @@ Scripts in `.githooks/` that Git runs by itself on `git commit`.
 | `pre-commit` | before the commit is made | 1. **ESLint** auto-fixes the staged `.ts/.tsx/.js/.jsx` files and re-stages the fixes. 2. **TypeScript** (`tsc --noEmit`) type-checks the whole app | commit blocked, your changes stay staged |
 | `commit-msg` | after you write the message | checks the first line is a Conventional Commits subject (copied from `brainhub-web`) | commit blocked, fix the message and commit again |
 
-### Turn them on (once per clone)
+### Turn them on
 
-Git does not use `.githooks/` until you tell it to:
+`npm install` turns them on: npm runs the `prepare` script in `package.json` after installing. To do it by hand:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
 Check: `git config core.hooksPath` prints `.githooks`.
+
+### `npx: not found` when committing from VS Code
+
+VS Code's commit button does not read `~/.bashrc`, where nvm adds Node to the `PATH`. The `pre-commit` hook loads nvm itself in that case. If Node is not installed with nvm, commit from a terminal where `node -v` works.
 
 ### Skip in an emergency
 

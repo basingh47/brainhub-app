@@ -4,8 +4,18 @@
 #   1. ESLint     - AUTO-FIXES the staged JS/TS files and re-stages them; blocks on errors it cannot fix
 #   2. TypeScript - type-checks the whole app (`tsc --noEmit`); if it fails, the commit is blocked
 #
-# One-time setup per clone:  git config core.hooksPath .githooks
-# Skip in an emergency:      git commit --no-verify
+# Turned on by `npm install` (or by hand: git config core.hooksPath .githooks)
+# Skip in an emergency:  git commit --no-verify
+
+# VS Code's commit button does not read ~/.bashrc, so Node from nvm may be missing: load it here
+if ! command -v npx >/dev/null 2>&1; then
+    NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+    [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+fi
+if ! command -v npx >/dev/null 2>&1; then
+    echo "❌ npx not found: install Node.js, or commit from a terminal where 'node -v' works."
+    exit 1
+fi
 
 # Staged JS/TS files (added, copied, modified, renamed; not deleted)
 STAGED=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js' '*.jsx')
