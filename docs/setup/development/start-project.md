@@ -6,7 +6,7 @@ The BrainHub app is an **Expo** (React Native + TypeScript) app. While developin
 
 | Thing | Why | How |
 |---|---|---|
-| Node.js (v20 or newer) | Runs Expo and installs packages | `node -v` to check |
+| Node.js 24, same as CI (Expo SDK 58 needs at least 22.13) | Runs Expo and installs packages | `node -v` to check |
 | Expo account (free) | Needed for tunnel mode now, and for store builds later | Sign up at https://expo.dev/signup |
 | Expo Go on your phone | Opens the app while you develop | Play Store / App Store. Keep it **updated**: this project uses **Expo SDK 58** |
 
