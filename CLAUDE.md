@@ -2,7 +2,7 @@
 
 # BrainHub app rules
 
-Phone app for BrainHub, a personal app for tasks, routines, countdowns and finance. Expo (React Native, TypeScript). All data comes from the Laravel API in the separate `brainhub-web` repo; there is no other backend.
+Phone app for BrainHub, a personal app for tasks, routines, day counts and finance. Expo (React Native, TypeScript). All data comes from the Laravel API in the separate `brainhub-web` repo; there is no other backend.
 
 ## Working with the user
 

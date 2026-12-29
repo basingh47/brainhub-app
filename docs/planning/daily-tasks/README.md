@@ -12,7 +12,7 @@ This folder holds the **design** for this repo. The plan and the decisions live 
 
 ![App design](design-app.png)
 
-- **Tasks tab** in the bottom tab bar (Today, Tasks, Routine, Countdown).
+- **Tasks tab** in the bottom tab bar (Today, Tasks, Routine, Day count).
 - Add box at the **bottom**, near the thumb; swipe left to delete, then "Task deleted · UNDO" for 5 seconds.
 - Empty state with the logo and a friendly message; light and dark theme.
 

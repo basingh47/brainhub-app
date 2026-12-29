@@ -9,7 +9,7 @@ The phone app of BrainHub, my personal app for organising life. Built with **Exp
 | Login and Profile | ✅ Log in, stay logged in, log out |
 | Tasks | ✅ Add, tick, delete with UNDO |
 | Today | Cards that open the other tabs, no data yet |
-| Routine, Countdown | ⬜ Empty |
+| Routine, Day count | ⬜ Empty |
 
 There is no app release yet. Order and plans: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
 
