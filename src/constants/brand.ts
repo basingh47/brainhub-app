@@ -12,6 +12,7 @@ const light = {
   task: '#4F46E5',
   routine: '#059669',
   countdown: '#E11D48',
+  backdrop: 'rgba(15, 23, 42, 0.5)', // behind a window
 };
 
 const dark: typeof light = {
@@ -25,6 +26,7 @@ const dark: typeof light = {
   task: '#818CF8',
   routine: '#34D399',
   countdown: '#FB7185',
+  backdrop: 'rgba(0, 0, 0, 0.6)',
 };
 
 export function useBrandColors() {

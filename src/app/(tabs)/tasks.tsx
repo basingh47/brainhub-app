@@ -13,24 +13,26 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { EditTaskModal } from '@/features/tasks/edit-task-modal';
 import { TaskRow } from '@/features/tasks/task-row';
 import { useBrandColors } from '@/constants/brand';
-import { useTasks } from '@/features/tasks/use-tasks';
+import { useTasks, type Task } from '@/features/tasks/use-tasks';
 
 // Design: docs/planning/daily-tasks/README.md
 export default function TasksScreen() {
   const colors = useBrandColors();
-  const { tasks, error, canUndo, load, addTask, toggleTask, deleteTask, undoDelete } = useTasks();
+  const { tasks, error, canUndo, load, addTask, toggleTask, editTask, deleteTask, undoDelete } = useTasks();
   const [title, setTitle] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showDone, setShowDone] = useState(true);
+  const [editing, setEditing] = useState<Task | null>(null); // the task in the edit window
 
   const open = tasks?.filter((task) => !task.is_done) ?? [];
   const done = tasks?.filter((task) => task.is_done) ?? [];
   const total = open.length + done.length;
 
-  // One list: open tasks, the "Completed" line, then the ticked tasks
+  // One list: open tasks, the "Completed today" line, then the ticked tasks
   const rows = [...open, ...(done.length ? ['completed' as const] : []), ...(showDone ? done : [])];
 
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -102,11 +104,16 @@ export default function TasksScreen() {
                   onPress={() => setShowDone(!showDone)}
                   style={styles.completed}>
                   <Text style={[styles.completedText, { color: colors.muted }]}>
-                    {showDone ? '▾' : '▸'} Completed ({done.length})
+                    {showDone ? '▾' : '▸'} Completed today ({done.length})
                   </Text>
                 </Pressable>
               ) : (
-                <TaskRow task={row} onToggle={() => toggleTask(row)} onDelete={() => deleteTask(row)} />
+                <TaskRow
+                  task={row}
+                  onToggle={() => toggleTask(row)}
+                  onEdit={() => setEditing(row)}
+                  onDelete={() => deleteTask(row)}
+                />
               )
             }
             ListHeaderComponent={header}
@@ -157,6 +164,15 @@ export default function TasksScreen() {
           </View>
         </SafeAreaView>
       </KeyboardAvoidingView>
+
+      {editing && (
+        <EditTaskModal
+          task={editing}
+          error={error}
+          onSave={(newTitle) => editTask(editing, newTitle)}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </GestureHandlerRootView>
   );
 }

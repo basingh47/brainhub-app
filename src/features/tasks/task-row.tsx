@@ -6,14 +6,14 @@ import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useBrandColors } from '@/constants/brand';
 import type { Task } from '@/features/tasks/use-tasks';
 
-type Props = { task: Task; onToggle: () => void; onDelete: () => void };
+type Props = { task: Task; onToggle: () => void; onEdit: () => void; onDelete: () => void };
 
-// One task: tap to tick, swipe left to delete.
-export function TaskRow({ task, onToggle, onDelete }: Props) {
+// One task: tap the box to tick, tap the title to edit, swipe left to delete.
+export function TaskRow({ task, onToggle, onEdit, onDelete }: Props) {
   const colors = useBrandColors();
 
   // True from the start of a swipe until the row is closed again.
-  // The swipe itself, and the tap that closes the row, must not tick the task.
+  // The swipe itself, and the tap that closes the row, must not tick or edit the task.
   const isSwiped = useRef(false);
 
   return (
@@ -37,28 +37,39 @@ export function TaskRow({ task, onToggle, onDelete }: Props) {
           <Text style={styles.deleteText}>Delete</Text>
         </Pressable>
       )}>
-      <Pressable
-        accessibilityRole="checkbox"
-        accessibilityLabel={task.title}
-        accessibilityState={{ checked: task.is_done }}
-        // Screen readers cannot swipe the row, so they get delete as an action
-        accessibilityActions={[{ name: 'delete', label: 'Delete' }]}
-        onAccessibilityAction={(event) => {
-          if (event.nativeEvent.actionName === 'delete') onDelete();
-        }}
-        onPress={() => {
-          if (!isSwiped.current) onToggle();
-        }}
-        style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <View style={[styles.box, { borderColor: colors.task }, task.is_done && styles.boxDone]}>
-          {task.is_done && (
-            <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={16} tintColor="#FFFFFF" />
-          )}
-        </View>
-        <Text style={[styles.title, { color: colors.text }, task.is_done && [styles.titleDone, { color: colors.muted }]]}>
-          {task.title}
-        </Text>
-      </Pressable>
+      <View style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityLabel={task.title}
+          accessibilityState={{ checked: task.is_done }}
+          onPress={() => {
+            if (!isSwiped.current) onToggle();
+          }}
+          style={styles.tick}>
+          <View style={[styles.box, { borderColor: colors.task }, task.is_done && styles.boxDone]}>
+            {task.is_done && (
+              <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={16} tintColor="#FFFFFF" />
+            )}
+          </View>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${task.title}`}
+          // Screen readers cannot swipe the row, so they get delete as an action
+          accessibilityActions={[{ name: 'delete', label: 'Delete' }]}
+          onAccessibilityAction={(event) => {
+            if (event.nativeEvent.actionName === 'delete') onDelete();
+          }}
+          onPress={() => {
+            if (!isSwiped.current) onEdit();
+          }}
+          style={styles.titleArea}>
+          <Text style={[styles.title, { color: colors.text }, task.is_done && [styles.titleDone, { color: colors.muted }]]}>
+            {task.title}
+          </Text>
+        </Pressable>
+      </View>
     </Swipeable>
   );
 }
@@ -69,13 +80,21 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
     minHeight: 58,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
     borderWidth: 1,
     borderRadius: 16,
+  },
+  // Bigger than the box, so it is easy to hit
+  tick: {
+    width: 56,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titleArea: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: 14,
+    paddingRight: 16,
   },
   box: {
     width: 24,
@@ -90,7 +109,6 @@ const styles = StyleSheet.create({
     borderColor: '#4F46E5',
   },
   title: {
-    flex: 1,
     fontSize: 16,
     lineHeight: 22,
   },

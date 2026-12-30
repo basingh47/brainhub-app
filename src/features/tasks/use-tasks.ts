@@ -121,6 +121,21 @@ export function useTasks() {
     savingIds.current.delete(task.id);
   }
 
+  // Returns true when the new title was saved
+  async function editTask(task: Task, title: string) {
+    setError('');
+    try {
+      const { data } = await api<{ data: Task }>(`/tasks/${task.id}`, { method: 'PATCH', body: { title }, token });
+      changes.current++;
+      // Only the title: a tick may still be on its way to the server
+      setTasks((list) => list && list.map((item) => (item.id === data.id ? { ...item, title: data.title } : item)));
+      return true;
+    } catch (e) {
+      handleError(e);
+      return false;
+    }
+  }
+
   function deleteTask(task: Task) {
     sendDelete(); // only the last deleted task can be undone
     setError('');
@@ -145,6 +160,7 @@ export function useTasks() {
     load,
     addTask,
     toggleTask,
+    editTask,
     deleteTask,
     undoDelete,
   };
