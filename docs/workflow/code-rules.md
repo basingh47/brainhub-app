@@ -57,7 +57,7 @@ tasks.tsx  use-tasks.ts  tasks-api.ts    lib/api.ts
 
 These rules come from real problems on the Tasks screen.
 
-1. **Scrolling must never open Delete.** Always use the shared `SwipeToDelete`, never `Swipeable` directly. Its `dragOffsetFromRight={-30}` makes the finger move 30 points left before the row opens. The library default (10) opened Delete during normal scrolling.
+1. **Scrolling must never open Delete, and a row must never block scrolling.** Always use the shared `SwipeToDelete`. The first direction of the finger decides: left starts the swipe; up, down or right is a scroll, and the swipe gives up. Only the distance opens Delete, not the speed. The library's `Swipeable` cannot do this, so ESLint does not allow it.
 2. **Finished items look lighter than open ones:** no card or border, grey tick, and in a section that is closed at first. Otherwise they compete with what is still to do.
 3. **When everything is done, say so** ("All done for today 🎉"). Do not leave the screen empty.
 4. **Try every swipe or drag on a real phone** before merging: scroll fast up and down (nothing opens), then swipe on purpose (opens easily). A browser test cannot show how it feels.
@@ -87,6 +87,6 @@ Import with `@/`, not `../../`: `import { api } from '@/lib/api';`
 
 | Rule | Checked by |
 |---|---|
-| Types, ESLint rules | git hook and CI |
+| Types, ESLint rules (also: no library `Swipeable`) | git hook and CI |
 | Commit message | git hook |
 | Everything else on this page | you, when reading the PR |
