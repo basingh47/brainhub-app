@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { useBrandColors } from '@/constants/brand';
-import { useSession } from '@/context/session';
+import { layout } from '@/constants/layout';
+import { useSession } from '@/features/auth/session';
 
 export default function ProfileScreen() {
   const colors = useBrandColors();
@@ -34,14 +35,14 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     gap: 4,
   },
   label: {
     fontSize: 14,
   },
   value: {
-    fontSize: 16,
+    fontSize: layout.itemText,
     fontWeight: '600',
   },
   button: {

@@ -1,7 +1,7 @@
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider } from 'expo-router';
 import { useEffect } from 'react';
 
-import { SessionProvider, useSession } from '@/context/session';
+import { SessionProvider, useSession } from '@/features/auth/session';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 // Keep the splash screen until we know if someone is logged in (no flash of the login screen)

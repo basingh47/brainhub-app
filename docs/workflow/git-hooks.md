@@ -11,15 +11,19 @@ Scripts in `.githooks/` that Git runs by itself on `git commit`.
 | `pre-commit` | before the commit is made | 1. **ESLint** auto-fixes the staged `.ts/.tsx/.js/.jsx` files and re-stages the fixes. 2. **TypeScript** (`tsc --noEmit`) type-checks the whole app | commit blocked, your changes stay staged |
 | `commit-msg` | after you write the message | checks the first line is a Conventional Commits subject (copied from `brainhub-web`) | commit blocked, fix the message and commit again |
 
-### Turn them on (once per clone)
+### Turn them on
 
-Git does not use `.githooks/` until you tell it to:
+`npm install` turns them on: npm runs the `prepare` script in `package.json` after installing. To do it by hand:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
 Check: `git config core.hooksPath` prints `.githooks`.
+
+### `npx: not found` when committing from VS Code
+
+VS Code's commit button does not read `~/.bashrc`, where nvm adds Node to the `PATH`. The `pre-commit` hook loads nvm itself in that case. If Node is not installed with nvm, commit from a terminal where `node -v` works.
 
 ### Skip in an emergency
 
@@ -56,8 +60,30 @@ Messages Git writes itself (`Merge ...`, `Revert "..."`) are allowed.
 
 ## Branches and pull requests
 
-- Work on `develop`. `main` only gets changes through a PR from `develop`. Never commit to `main`.
+- Small fixes: work on `develop`. Bigger features: a `feat/<name>` branch, created from `develop` and merged back with a PR.
+- `main` only gets changes through a PR from `develop`. Never commit to `main`.
 - PR title: same format as a commit subject.
 - PR description: sections from `.github/pull_request_template.md` (Summary, Changes, Before building, How to test, Checklist). GitHub fills it in when you open a PR.
 - Merge with **Create a merge commit**, never squash.
-- After merging, bring GitHub's merge commit back to `develop`: `git switch develop && git merge main && git push`.
+- After merging a PR into `main`, bring GitHub's merge commit back to `develop`: `git switch develop && git merge main && git push`.
+
+### Automatic branch deletion
+
+Two GitHub settings work together:
+
+| Setting | Where | What it does |
+|---|---|---|
+| Automatically delete head branches | **Settings → General → Pull Requests** | After a merge, GitHub deletes the PR's source (head) branch, e.g. `feat/daily-tasks` |
+| Restrict deletions on `develop` | **Settings → Rules → Rulesets** | Nobody can delete `develop`, not even the automatic deletion |
+
+In a PR from `develop` to `main`, `develop` is the source branch, so GitHub would delete it after the merge. The rule stops that. **Do not remove the rule while automatic deletion is on.**
+
+GitHub only deletes its own copy. Delete your local copy after the merge:
+
+```bash
+git switch develop && git pull
+git branch -d feat/<name>   # refuses if the work is not merged
+git fetch --prune           # forgets branches that GitHub deleted
+```
+
+If a branch is deleted by mistake, open its PR and click **Restore branch**.

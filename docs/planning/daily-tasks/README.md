@@ -2,7 +2,8 @@
 
 | | |
 |---|---|
-| Status | 📝 Planning |
+| Status | Built: in the app since v0.1.0 |
+| How it works now | [features/daily-tasks.md](../../features/daily-tasks.md) |
 | Full plan | [BrainHub hub: daily-tasks v1 plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/daily-tasks/v1/plan.md) (goal, scope, data, steps) |
 
 This folder holds the **design** for this repo. The plan and the decisions live in the hub; this copy shows what to build here.
@@ -11,7 +12,7 @@ This folder holds the **design** for this repo. The plan and the decisions live 
 
 ![App design](design-app.png)
 
-- **Tasks tab** in the bottom tab bar (Today, Tasks, Routine, Countdown).
+- **Tasks tab** in the bottom tab bar (Today, Tasks, Routine, Day count).
 - Add box at the **bottom**, near the thumb; swipe left to delete, then "Task deleted · UNDO" for 5 seconds.
 - Empty state with the logo and a friendly message; light and dark theme.
 

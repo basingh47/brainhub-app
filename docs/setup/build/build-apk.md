@@ -62,6 +62,8 @@ eas build -p android --profile preview
 
 > EAS uploads the files in your folder, **including uncommitted changes** (`.gitignore` files are skipped). Always build from a clean `main`.
 
+**Before you build:** set `EXPO_PUBLIC_API_URL` to the live `https://` address (ending in `/api`) in the EAS environment variables. EAS does not get your `.env` file, and without the address nobody can log in. See [The API address](../development/start-project.md#the-api-address-env).
+
 ### What happens
 
 1. **First build only: "Generate a new Android Keystore?"** Answer **yes**. EAS creates the signing key and stores it in your Expo account. Every later build uses the **same** key. Android only installs an update when it is signed with the same key.
@@ -89,7 +91,7 @@ eas build:list --platform android --limit 3
 3. Android asks to allow **"Install unknown apps"** for the browser or file manager: allow it.
 4. The **BrainHub** icon appears on the home screen.
 
-**Check:** BrainHub name and icon on the home screen, BrainHub logo on the splash, then the "Coming soon" screen.
+**Check:** BrainHub name and icon on the home screen, BrainHub logo on the splash, then the login screen. Log in with your account on the **live** site.
 
 ## Expo Go vs. APK
 
@@ -112,4 +114,5 @@ Expo's free plan has a limited number of builds per month and a shared queue. Bu
 | Not logged in | `eas login`, check with `eas whoami` |
 | Build `errored` | Open the build link, look at the red step's log, and fix that error. Run `npx expo-doctor` locally first |
 | Phone says "App not installed" when updating | The installed app was signed with a different key (for example, a build from another Expo account). Uninstall the old app first |
+| Login says "The API address is missing (EXPO_PUBLIC_API_URL)." | The variable was not set for this build. Set it in EAS and build again |
 | Lost the keystore? | Not possible to lose while EAS manages it. See or back it up with `eas credentials -p android` |
