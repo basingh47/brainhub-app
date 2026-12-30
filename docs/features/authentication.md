@@ -4,11 +4,15 @@
 |---|---|
 | Status | Merged in `main` (2026-12-28), not in an app release yet |
 | Plan | [design](../planning/authentication/README.md); full plan in the [BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/authentication/v1/plan.md) |
-| Last updated | 2026-12-28 |
+| Last updated | 2026-12-30 |
 
 ## What it does
 
 You log in with the same email and password as on the website, and stay logged in after closing the app. The Profile tab shows your name and email, and has the "Log out" button. There is no sign-up: accounts are created with a command in `brainhub-web`.
+
+![Login screen and Profile tab](images/authentication.png)
+
+Left to right: the login screen, the Profile tab.
 
 ## How it works
 

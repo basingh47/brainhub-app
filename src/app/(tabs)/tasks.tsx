@@ -13,24 +13,29 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { UndoBar } from '@/components/undo-bar';
+import { EditTaskModal } from '@/features/tasks/edit-task-modal';
 import { TaskRow } from '@/features/tasks/task-row';
 import { useBrandColors } from '@/constants/brand';
+import { layout } from '@/constants/layout';
+import type { Task } from '@/features/tasks/tasks-api';
 import { useTasks } from '@/features/tasks/use-tasks';
 
 // Design: docs/planning/daily-tasks/README.md
 export default function TasksScreen() {
   const colors = useBrandColors();
-  const { tasks, error, canUndo, load, addTask, toggleTask, deleteTask, undoDelete } = useTasks();
+  const { tasks, error, canUndo, load, addTask, toggleTask, editTask, deleteTask, undoDelete } = useTasks();
   const [title, setTitle] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [showDone, setShowDone] = useState(true);
+  const [showDone, setShowDone] = useState(false);
+  const [editing, setEditing] = useState<Task | null>(null); // the task in the edit window
 
   const open = tasks?.filter((task) => !task.is_done) ?? [];
   const done = tasks?.filter((task) => task.is_done) ?? [];
   const total = open.length + done.length;
 
-  // One list: open tasks, the "Completed" line, then the ticked tasks
+  // One list: open tasks, the "Completed today" line, then the ticked tasks
   const rows = [...open, ...(done.length ? ['completed' as const] : []), ...(showDone ? done : [])];
 
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -61,6 +66,7 @@ export default function TasksScreen() {
           <View style={[styles.track, { backgroundColor: colors.border }]}>
             <View style={[styles.bar, { backgroundColor: colors.task, width: `${(done.length / total) * 100}%` }]} />
           </View>
+          {open.length === 0 && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
         </>
       )}
     </View>
@@ -102,11 +108,16 @@ export default function TasksScreen() {
                   onPress={() => setShowDone(!showDone)}
                   style={styles.completed}>
                   <Text style={[styles.completedText, { color: colors.muted }]}>
-                    {showDone ? '▾' : '▸'} Completed ({done.length})
+                    {showDone ? '▾' : '▸'} Completed today ({done.length})
                   </Text>
                 </Pressable>
               ) : (
-                <TaskRow task={row} onToggle={() => toggleTask(row)} onDelete={() => deleteTask(row)} />
+                <TaskRow
+                  task={row}
+                  onToggle={() => toggleTask(row)}
+                  onEdit={() => setEditing(row)}
+                  onDelete={() => deleteTask(row)}
+                />
               )
             }
             ListHeaderComponent={header}
@@ -118,14 +129,7 @@ export default function TasksScreen() {
             contentContainerStyle={styles.list}
           />
 
-          {canUndo && (
-            <View accessibilityLiveRegion="polite" style={[styles.undo, { backgroundColor: colors.text }]}>
-              <Text style={[styles.undoText, { color: colors.background }]}>Task deleted</Text>
-              <Pressable accessibilityRole="button" hitSlop={14} onPress={undoDelete}>
-                <Text style={[styles.undoButton, { color: colors.background }]}>UNDO</Text>
-              </Pressable>
-            </View>
-          )}
+          {canUndo && <UndoBar text="Task deleted" onUndo={undoDelete} />}
 
           {error !== '' && (
             <Text accessibilityRole="alert" style={[styles.error, { color: colors.error }]}>
@@ -157,6 +161,15 @@ export default function TasksScreen() {
           </View>
         </SafeAreaView>
       </KeyboardAvoidingView>
+
+      {editing && (
+        <EditTaskModal
+          task={editing}
+          error={error}
+          onSave={(newTitle) => editTask(editing, newTitle)}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </GestureHandlerRootView>
   );
 }
@@ -168,9 +181,9 @@ const styles = StyleSheet.create({
   list: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: 600,
+    maxWidth: layout.maxWidth,
     alignSelf: 'center',
-    padding: 20,
+    padding: layout.side,
     gap: 8,
   },
   header: {
@@ -181,7 +194,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   title: {
-    fontSize: 30,
+    fontSize: layout.title,
     fontWeight: '700',
   },
   left: {
@@ -196,6 +209,12 @@ const styles = StyleSheet.create({
   bar: {
     height: 6,
     borderRadius: 3,
+  },
+  allDone: {
+    marginTop: 24,
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   completed: {
     marginTop: 8,
@@ -235,22 +254,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
-  },
-  undo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginHorizontal: 16,
-    marginBottom: 8,
-    padding: 14,
-    borderRadius: 12,
-  },
-  undoText: {
-    fontSize: 14,
-  },
-  undoButton: {
-    fontSize: 14,
-    fontWeight: '700',
   },
   error: {
     fontSize: 14,
