@@ -11,7 +11,11 @@ const light = {
   error: '#DC2626',
   task: '#4F46E5',
   routine: '#059669',
-  countdown: '#E11D48',
+  dayCount: '#F59E0B',
+  onDayCount: '#1E1B4B', // text on dayCount
+  dayCountNumber: '#1E1B4B',
+  danger: '#E11D48',
+  onDanger: '#FFFFFF', // text on danger
   backdrop: 'rgba(15, 23, 42, 0.5)', // behind a window
 };
 
@@ -25,7 +29,11 @@ const dark: typeof light = {
   error: '#F87171',
   task: '#818CF8',
   routine: '#34D399',
-  countdown: '#FB7185',
+  dayCount: '#F59E0B',
+  onDayCount: '#1E1B4B',
+  dayCountNumber: '#FBBF24',
+  danger: '#E11D48',
+  onDanger: '#FFFFFF',
   backdrop: 'rgba(0, 0, 0, 0.6)',
 };
 

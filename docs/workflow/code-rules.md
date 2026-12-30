@@ -9,9 +9,10 @@ src/
 ├── app/            screens and navigation only (Expo Router: every file is a screen)
 ├── features/       one folder per feature
 │   ├── auth/       session.tsx, session-storage.ts
+│   ├── day-count/  day-count-api.ts, use-day-counts.ts, day-count-card.tsx, …
 │   └── tasks/      tasks-api.ts, use-tasks.ts, task-row.tsx
-├── components/     UI shared by several features (Screen, Button)
-├── hooks/          hooks shared by several features (use-color-scheme)
+├── components/     UI shared by several features (Screen, UndoBar)
+├── hooks/          hooks shared by several features (use-color-scheme, use-undo-delete)
 ├── lib/            helpers without UI (api.ts)
 └── constants/      colours
 ```

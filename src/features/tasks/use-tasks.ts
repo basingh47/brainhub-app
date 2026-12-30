@@ -1,13 +1,11 @@
-import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { AppState } from 'react-native';
 
 import { useSession } from '@/features/auth/session';
+import { useRefreshOnOpen } from '@/hooks/use-refresh-on-open';
+import { useUndoDelete } from '@/hooks/use-undo-delete';
 import { api, ApiError } from '@/lib/api';
 
 export type Task = { id: number; title: string; is_done: boolean; created_at: string };
-
-const UNDO_MS = 5_000;
 
 // The task list and everything you can do with it. The screen only draws it.
 export function useTasks() {
@@ -15,11 +13,8 @@ export function useTasks() {
   const token = savedToken ?? undefined;
 
   const [tasks, setTasks] = useState<Task[] | null>(null); // null = not loaded yet
-  const [hiddenIds, setHiddenIds] = useState<number[]>([]); // deleted here, maybe not on the server yet
-  const [canUndo, setCanUndo] = useState(false);
   const [error, setError] = useState('');
 
-  const pendingDelete = useRef<{ id: number; timer: ReturnType<typeof setTimeout> } | null>(null);
   const savingIds = useRef(new Set<number>());
   const changes = useRef(0); // goes up on every saved change, so load() can spot an outdated list
 
@@ -50,39 +45,11 @@ export function useTasks() {
     }
   }, [token, handleError]);
 
-  // The API cannot restore a task, so the real delete is only sent when UNDO is no longer possible.
-  const sendDelete = useCallback(async () => {
-    const pending = pendingDelete.current;
-    if (!pending) return;
-    clearTimeout(pending.timer);
-    pendingDelete.current = null;
-    setCanUndo(false);
+  const send = useCallback((id: number) => api<void>(`/tasks/${id}`, { method: 'DELETE', token }), [token]);
+  const { hiddenIds, canUndo, deleteLater, undoDelete, sendDelete } = useUndoDelete(send, handleError);
 
-    try {
-      await api(`/tasks/${pending.id}`, { method: 'DELETE', token });
-    } catch (e) {
-      // 404 = already deleted, for example on the website
-      if (e instanceof ApiError && e.status === 404) return;
-      setHiddenIds((ids) => ids.filter((id) => id !== pending.id));
-      handleError(e);
-    }
-  }, [token, handleError]);
-
-  // Refresh when the tab or the app opens (tasks may have changed on the website).
-  // Leaving ends the UNDO time.
-  useFocusEffect(
-    useCallback(() => {
-      load();
-      const subscription = AppState.addEventListener('change', (state) => {
-        if (state === 'active') load();
-        if (state === 'background') sendDelete();
-      });
-      return () => {
-        subscription.remove();
-        sendDelete();
-      };
-    }, [load, sendDelete]),
-  );
+  // Tasks may have changed on the website. Leaving ends the UNDO time.
+  useRefreshOnOpen(load, sendDelete);
 
   // Returns true when the task was saved
   async function addTask(title: string) {
@@ -137,20 +104,8 @@ export function useTasks() {
   }
 
   function deleteTask(task: Task) {
-    sendDelete(); // only the last deleted task can be undone
     setError('');
-    setHiddenIds((ids) => [...ids, task.id]);
-    setCanUndo(true);
-    pendingDelete.current = { id: task.id, timer: setTimeout(sendDelete, UNDO_MS) };
-  }
-
-  function undoDelete() {
-    const pending = pendingDelete.current;
-    if (!pending) return;
-    clearTimeout(pending.timer);
-    pendingDelete.current = null;
-    setCanUndo(false);
-    setHiddenIds((ids) => ids.filter((id) => id !== pending.id));
+    deleteLater(task.id);
   }
 
   return {

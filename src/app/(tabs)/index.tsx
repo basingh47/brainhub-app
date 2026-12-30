@@ -19,7 +19,7 @@ export default function TodayScreen() {
   const cards = [
     { href: '/tasks', title: "Today's tasks", text: 'See, add and tick off your tasks.', color: colors.task },
     { href: '/routine', title: 'Routine', text: 'Your habits for today will show here.', color: colors.routine },
-    { href: '/countdown', title: 'Coming up', text: 'The days left until your next dates will show here.', color: colors.countdown },
+    { href: '/day-count', title: 'Day count', text: 'See the days left, and the days since.', color: colors.dayCount },
   ] as const;
 
   return (

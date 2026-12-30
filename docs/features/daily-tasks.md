@@ -26,6 +26,8 @@ The Tasks tab is your to-do list, with the same tasks as on the website.
 | `src/features/tasks/task-row.tsx` | One task: tap and swipe |
 | `src/features/tasks/edit-task-modal.tsx` | The window to edit a title |
 | `src/features/tasks/use-tasks.ts` | The list, and everything you can do with it |
+| `swipe-to-delete.tsx`, `undo-bar.tsx` in `src/components/` | Delete button and UNDO, shared with day count |
+| `use-undo-delete.ts`, `use-refresh-on-open.ts` in `src/hooks/` | UNDO time and refreshing, shared with day count |
 
 | Action | API call |
 |---|---|

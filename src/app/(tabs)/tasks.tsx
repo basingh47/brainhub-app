@@ -13,6 +13,7 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { UndoBar } from '@/components/undo-bar';
 import { EditTaskModal } from '@/features/tasks/edit-task-modal';
 import { TaskRow } from '@/features/tasks/task-row';
 import { useBrandColors } from '@/constants/brand';
@@ -125,14 +126,7 @@ export default function TasksScreen() {
             contentContainerStyle={styles.list}
           />
 
-          {canUndo && (
-            <View accessibilityLiveRegion="polite" style={[styles.undo, { backgroundColor: colors.text }]}>
-              <Text style={[styles.undoText, { color: colors.background }]}>Task deleted</Text>
-              <Pressable accessibilityRole="button" hitSlop={14} onPress={undoDelete}>
-                <Text style={[styles.undoButton, { color: colors.background }]}>UNDO</Text>
-              </Pressable>
-            </View>
-          )}
+          {canUndo && <UndoBar text="Task deleted" onUndo={undoDelete} />}
 
           {error !== '' && (
             <Text accessibilityRole="alert" style={[styles.error, { color: colors.error }]}>
@@ -251,22 +245,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
-  },
-  undo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginHorizontal: 16,
-    marginBottom: 8,
-    padding: 14,
-    borderRadius: 12,
-  },
-  undoText: {
-    fontSize: 14,
-  },
-  undoButton: {
-    fontSize: 14,
-    fontWeight: '700',
   },
   error: {
     fontSize: 14,
