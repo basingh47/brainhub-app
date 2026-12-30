@@ -64,6 +64,20 @@ eas build -p android --profile preview
 
 **Before you build:** set `EXPO_PUBLIC_API_URL` to the live `https://` address (ending in `/api`) in the EAS environment variables. EAS does not get your `.env` file, and without the address nobody can log in. See [The API address](../development/start-project.md#the-api-address-env).
 
+### Or build from GitHub
+
+Instead of the command, you can start the build on expo.dev: **Builds → Build from GitHub**. It uses the code on GitHub, so nothing uncommitted can get in.
+
+| Field | Value |
+|---|---|
+| Base directory | `/` |
+| Platform | **Android** (iOS needs an Apple account) |
+| Git ref | `main` |
+| Build profile | `preview` |
+| Environment (if it shows) | `preview` |
+
+Expo asks for an `image` (the build computer) in `eas.json` for this. `preview` uses `latest`.
+
 ### What happens
 
 1. **First build only: "Generate a new Android Keystore?"** Answer **yes**. EAS creates the signing key and stores it in your Expo account. Every later build uses the **same** key. Android only installs an update when it is signed with the same key.
