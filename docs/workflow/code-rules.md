@@ -11,7 +11,7 @@ src/
 │   ├── auth/       session.tsx, session-storage.ts
 │   ├── day-count/  day-count-api.ts, use-day-counts.ts, day-count-card.tsx, …
 │   └── tasks/      tasks-api.ts, use-tasks.ts, task-row.tsx
-├── components/     UI shared by several features (Screen, SwipeToDelete, UndoBar)
+├── components/     UI shared by several features (Screen, DashboardCard, SwipeToDelete, UndoBar)
 ├── hooks/          hooks shared by several features (use-color-scheme, use-api-list)
 ├── lib/            helpers without UI (api.ts)
 └── constants/      colours (brand.ts), sizes that are the same on every tab (layout.ts)

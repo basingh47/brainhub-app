@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SwipeToDelete } from '@/components/swipe-to-delete';
 import { useBrandColors } from '@/constants/brand';
 import { layout } from '@/constants/layout';
-import { showDate } from '@/features/day-count/dates';
+import { plural, showDate } from '@/features/day-count/dates';
 import type { DayCount } from '@/features/day-count/day-count-api';
 
 type Props = { date: DayCount; onEdit: () => void; onDelete: () => void };
@@ -81,10 +81,6 @@ export function DayCountCard({ date, onEdit, onDelete }: Props) {
       </Pressable>
     </SwipeToDelete>
   );
-}
-
-function plural(unit: string, number: number) {
-  return number === 1 ? unit : `${unit}s`;
 }
 
 const styles = StyleSheet.create({
