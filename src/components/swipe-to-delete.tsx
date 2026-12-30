@@ -21,6 +21,7 @@ export function SwipeToDelete({ name, onDelete, swipedRef, children }: Props) {
     <Swipeable
       friction={1.5}
       overshootRight={false}
+      dragOffsetFromRight={-30} // the default (-10) also opened while scrolling up and down
       containerStyle={styles.container}
       onSwipeableOpenStartDrag={() => {
         swipedRef.current = true;

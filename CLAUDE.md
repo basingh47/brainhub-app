@@ -17,6 +17,8 @@ Read `docs/workflow/code-rules.md` before writing or reviewing code. The most im
 - New feature code goes in `src/features/<name>/`. `src/app/` holds only screens and navigation. Do not move files as part of another change.
 - A feature does not import from another feature (exception: the login session).
 - No hardcoded colours: use `useBrandColors()` from `src/constants/brand.ts`, with a value for light and dark.
+- Every tab has the same text sizes, side space and maximum width: use `layout` from `src/constants/layout.ts`, never your own numbers for these. To change a size, change it there, so all tabs change together.
+- Scrolling must never open Delete: use the shared `SwipeToDelete`, never `Swipeable` directly.
 - No `any`. Handle loading, empty and error states.
 - Keep it simple: no new package, abstraction or shared component without a need today.
 

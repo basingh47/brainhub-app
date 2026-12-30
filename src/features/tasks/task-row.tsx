@@ -17,7 +17,14 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }: Props) {
 
   return (
     <SwipeToDelete name={task.title} onDelete={onDelete} swipedRef={swipedRef}>
-      <View style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      {/* A done task is flat and grey, so the open tasks stand out */}
+      <View
+        style={[
+          styles.row,
+          task.is_done
+            ? [styles.rowDone, { backgroundColor: colors.background, borderColor: colors.background }]
+            : { backgroundColor: colors.card, borderColor: colors.border },
+        ]}>
         <Pressable
           accessibilityRole="checkbox"
           accessibilityLabel={task.title}
@@ -26,9 +33,14 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }: Props) {
             if (!swipedRef.current) onToggle();
           }}
           style={styles.tick}>
-          <View style={[styles.box, { borderColor: colors.task }, task.is_done && styles.boxDone]}>
+          <View
+            style={[
+              styles.box,
+              { borderColor: colors.task },
+              task.is_done && { backgroundColor: colors.border, borderColor: colors.border },
+            ]}>
             {task.is_done && (
-              <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={16} tintColor="#FFFFFF" />
+              <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={16} tintColor={colors.muted} />
             )}
           </View>
         </Pressable>
@@ -61,6 +73,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
   },
+  rowDone: {
+    minHeight: 44,
+  },
   // Bigger than the box, so it is easy to hit
   tick: {
     width: 52,
@@ -70,7 +85,7 @@ const styles = StyleSheet.create({
   titleArea: {
     flex: 1,
     justifyContent: 'center',
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingRight: 16,
   },
   box: {
@@ -80,10 +95,6 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  boxDone: {
-    backgroundColor: '#4F46E5',
-    borderColor: '#4F46E5',
   },
   title: {
     fontSize: layout.itemText,

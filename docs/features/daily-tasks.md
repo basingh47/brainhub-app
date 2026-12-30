@@ -13,7 +13,7 @@ The Tasks tab is your to-do list, with the same tasks as on the website.
 | To | Do this |
 |---|---|
 | Add a task | Type at the bottom, then tap **+** or the keyboard's "Done" key |
-| Tick or untick | Tap the box. Ticked tasks move to "Completed today", which opens and closes |
+| Tick or untick | Tap the box. Ticked tasks move to "Completed today", which is closed at first. Tap it to open |
 | Edit the title | Tap the title |
 | Delete | Swipe left and tap "Delete". "UNDO" shows for 5 seconds |
 | Refresh | Pull the list down. It also refreshes when you open the tab or the app |

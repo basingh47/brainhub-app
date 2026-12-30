@@ -28,7 +28,7 @@ export default function TasksScreen() {
   const [title, setTitle] = useState('');
   const [isAdding, setIsAdding] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [showDone, setShowDone] = useState(true);
+  const [showDone, setShowDone] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null); // the task in the edit window
 
   const open = tasks?.filter((task) => !task.is_done) ?? [];
@@ -66,6 +66,7 @@ export default function TasksScreen() {
           <View style={[styles.track, { backgroundColor: colors.border }]}>
             <View style={[styles.bar, { backgroundColor: colors.task, width: `${(done.length / total) * 100}%` }]} />
           </View>
+          {open.length === 0 && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
         </>
       )}
     </View>
@@ -208,6 +209,12 @@ const styles = StyleSheet.create({
   bar: {
     height: 6,
     borderRadius: 3,
+  },
+  allDone: {
+    marginTop: 24,
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   completed: {
     marginTop: 8,

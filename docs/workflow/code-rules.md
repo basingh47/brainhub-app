@@ -11,7 +11,7 @@ src/
 │   ├── auth/       session.tsx, session-storage.ts
 │   ├── day-count/  day-count-api.ts, use-day-counts.ts, day-count-card.tsx, …
 │   └── tasks/      tasks-api.ts, use-tasks.ts, task-row.tsx
-├── components/     UI shared by several features (Screen, UndoBar)
+├── components/     UI shared by several features (Screen, SwipeToDelete, UndoBar)
 ├── hooks/          hooks shared by several features (use-color-scheme, use-api-list)
 ├── lib/            helpers without UI (api.ts)
 └── constants/      colours (brand.ts), sizes that are the same on every tab (layout.ts)
@@ -51,6 +51,16 @@ tasks.tsx  use-tasks.ts  tasks-api.ts    lib/api.ts
 12. **New features come with tests** (test setup is still to do).
 13. **Comments say why**, not what the code already says.
 14. **Delete unused code.** Git remembers it.
+15. **Same sizes on every tab.** Title size, item text size, side space and maximum width come from `src/constants/layout.ts`. Do not write your own numbers for these in a screen. To change a size, change it there, so all tabs change together.
+
+## Lists
+
+These rules come from real problems on the Tasks screen.
+
+1. **Scrolling must never open Delete.** Always use the shared `SwipeToDelete`, never `Swipeable` directly. Its `dragOffsetFromRight={-30}` makes the finger move 30 points left before the row opens. The library default (10) opened Delete during normal scrolling.
+2. **Finished items look lighter than open ones:** no card or border, grey tick, and in a section that is closed at first. Otherwise they compete with what is still to do.
+3. **When everything is done, say so** ("All done for today 🎉"). Do not leave the screen empty.
+4. **Try every swipe or drag on a real phone** before merging: scroll fast up and down (nothing opens), then swipe on purpose (opens easily). A browser test cannot show how it feels.
 
 ## Names
 
