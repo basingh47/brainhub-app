@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | List, add, tick and delete merged in `main` (2026-12-28); edit title on `feat/day-count`. Not in an app release yet |
+| Status | In the app since v0.1.0 |
 | Plan | [design](../planning/daily-tasks/README.md); full plan in the [BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/daily-tasks/v1/plan.md) |
 | Last updated | 2026-12-30 |
 

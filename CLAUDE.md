@@ -29,6 +29,7 @@ Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and 
 - Small fixes on `develop`; bigger work on a branch (`feat/<name>`, `refactor/<name>`) created from `develop` and merged back with a PR. `main` only receives PRs from `develop`. Never commit to `main`.
 - Commits and PR titles: Conventional Commits, `<type>(<optional scope>): <subject>`: imperative, lowercase, no trailing period, at most 72 characters.
 - PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash.
+- Releases: every `develop` → `main` PR that changes the app needs a version, a `CHANGELOG.md` entry, a tag and a GitHub release. Steps: `docs/workflow/releases.md`. Before you give the text for a PR to `main`, check that `CHANGELOG.md` on `origin/develop` has the new version.
 - Details: `docs/workflow/git-hooks.md` (hooks, commits, PRs) and `docs/workflow/ci.md`.
 
 ## Docs

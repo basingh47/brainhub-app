@@ -1,0 +1,36 @@
+# BrainHub app release notes
+
+Newest release first. The app has its own version number, separate from the website. Versions are `0.x` until tasks, routine and day count all work.
+
+## v0.1.0: first app release (2026-12-30)
+
+BrainHub on your phone: your tasks, your dates and a dashboard, with the same data as on the website.
+
+### New
+
+- **Login:** use the same email and password as on the website. You stay logged in after closing the app
+- **Today:** a dashboard with your first 3 open tasks and your next 3 dates
+- **Tasks:** add, tick, edit and delete tasks. Tasks completed today are in their own section
+- **Day count:** add, edit and delete dates. "Days left" counts down to a date, "Days since" counts up from one
+- **Swipe left to delete**, with UNDO for 5 seconds
+- **Profile:** your name and email, and "Log out"
+- **Light and dark:** follows your phone
+
+### Security
+
+- The login is saved encrypted on the phone
+- An expired login sends you back to the login screen
+
+### Not included yet
+
+- Routine: the tab is there, but empty
+- Using the app without internet
+- Creating an account or resetting a forgotten password
+- iPhone version and Google Play
+
+### For developers
+
+- Needs `brainhub-web` v0.3.0 or newer on the live site, for `/api/day-counts` and editing a task title
+- Environment variable for the build: `EXPO_PUBLIC_API_URL`
+- Built with Expo SDK 58 and React Native 0.88
+- How it works: [docs/features/](docs/features/README.md)

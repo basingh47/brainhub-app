@@ -7,11 +7,12 @@ The phone app of BrainHub, my personal app for organising life. Built with **Exp
 | Tab | Status |
 |---|---|
 | Login and Profile | ✅ Log in, stay logged in, log out |
-| Tasks | ✅ Add, tick, delete with UNDO |
-| Today | Cards that open the other tabs, no data yet |
-| Routine, Day count | ⬜ Empty |
+| Today | ✅ Dashboard: open tasks and next dates |
+| Tasks | ✅ Add, tick, edit, delete with UNDO |
+| Day count | ✅ Days left and days since |
+| Routine | ⬜ Empty |
 
-There is no app release yet. Order and plans: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
+Release notes: [CHANGELOG.md](CHANGELOG.md). Order and plans: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
 
 ## Quick start
 
@@ -31,10 +32,10 @@ Scan the QR code with **Expo Go**. New computer? Follow [the full setup](https:/
 | Folder | Holds |
 |---|---|
 | `src/app/` | Screens; every file is a screen |
-| `src/components/` | Parts used by screens |
-| `src/hooks/`, `src/context/` | Data and logic: tasks, login session, theme |
-| `src/lib/` | API calls, storage on the phone |
-| `src/constants/` | Colours |
+| `src/features/` | One folder per feature: login, tasks, day count |
+| `src/components/`, `src/hooks/` | Parts and logic shared by several features |
+| `src/lib/` | API calls |
+| `src/constants/` | Colours and sizes |
 
 ## Docs
 
@@ -42,5 +43,5 @@ Scan the QR code with **Expo Go**. New computer? Follow [the full setup](https:/
 - [Start the project](docs/setup/development/start-project.md)
 - [Troubleshooting: QR code and tunnel](docs/setup/development/troubleshooting.md)
 - [Build an APK (Android)](docs/setup/build/build-apk.md)
-- [Git, hooks and CI](docs/workflow/README.md)
+- [Git, hooks, CI and releases](docs/workflow/README.md)
 - [Designs](docs/planning/README.md)

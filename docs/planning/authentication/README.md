@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Built: merged, not in an app release yet |
+| Status | Built: in the app since v0.1.0 |
 | Full plan | [BrainHub hub: authentication v1 plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/authentication/v1/plan.md) (goal, scope, data, steps) |
 | How it works now | [features/authentication.md](../../features/authentication.md) |
 

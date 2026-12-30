@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Built on `feat/day-count`, not in an app release yet |
+| Status | In the app since v0.1.0 |
 | Plan | [design](../planning/day-count/README.md); full plan in the [BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/day-count/v1/plan.md) |
 | Last updated | 2026-12-30 |
 
