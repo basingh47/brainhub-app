@@ -12,12 +12,12 @@ src/
 │   ├── day-count/  day-count-api.ts, use-day-counts.ts, day-count-card.tsx, …
 │   └── tasks/      tasks-api.ts, use-tasks.ts, task-row.tsx
 ├── components/     UI shared by several features (Screen, UndoBar)
-├── hooks/          hooks shared by several features (use-color-scheme, use-undo-delete)
+├── hooks/          hooks shared by several features (use-color-scheme, use-api-list)
 ├── lib/            helpers without UI (api.ts)
-└── constants/      colours
+└── constants/      colours (brand.ts), sizes that are the same on every tab (layout.ts)
 ```
 
-**Still to do:** `tasks-api.ts` and `Button` do not exist yet. The API calls for tasks are still inside `use-tasks.ts`.
+**Still to do:** a shared `Button` does not exist yet.
 
 New features start in `src/features/<name>/` straight away.
 
@@ -31,7 +31,7 @@ tasks.tsx  use-tasks.ts  tasks-api.ts    lib/api.ts
 | Part | Does | Does not |
 |---|---|---|
 | Screen | puts components together, keeps small UI state (text in a box, open or closed) | call the API |
-| Hook | loads and changes data, handles errors | draw anything |
+| Hook | loads and changes data, handles errors. For a list, use the shared `useApiList` | draw anything |
 | Feature API file | one function per endpoint, with types | keep state |
 | `api()` | adds the token, timeout, error messages | know about features |
 
@@ -39,7 +39,7 @@ tasks.tsx  use-tasks.ts  tasks-api.ts    lib/api.ts
 
 1. **Screens never call the API.** They use a hook.
 2. **All API calls go through `api()`** in `src/lib/api.ts`. Never use `fetch` directly.
-3. **A feature does not import from another feature.** Shared code goes in `components/`, `hooks/` or `lib/`. Only exception: every feature may use the login session from `auth`.
+3. **A feature does not import from another feature.** Shared code goes in `components/`, `hooks/` or `lib/`. Only exception: every feature, and `use-api-list.ts`, may use the login session from `auth`.
 4. **Share code when it is needed a second time**, not before.
 5. **One file, one job.** Think about splitting a file at around 200 lines.
 6. **No hardcoded colours** in screens or components. Use `useBrandColors()`; add missing colours to `src/constants/brand.ts`, for light and dark.

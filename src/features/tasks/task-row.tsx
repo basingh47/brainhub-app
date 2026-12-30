@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SwipeToDelete } from '@/components/swipe-to-delete';
 import { useBrandColors } from '@/constants/brand';
-import type { Task } from '@/features/tasks/use-tasks';
+import { layout } from '@/constants/layout';
+import type { Task } from '@/features/tasks/tasks-api';
 
 type Props = { task: Task; onToggle: () => void; onEdit: () => void; onDelete: () => void };
 
@@ -56,20 +57,20 @@ export function TaskRow({ task, onToggle, onEdit, onDelete }: Props) {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    minHeight: 58,
+    minHeight: 52,
     borderWidth: 1,
     borderRadius: 16,
   },
   // Bigger than the box, so it is easy to hit
   tick: {
-    width: 56,
+    width: 52,
     alignItems: 'center',
     justifyContent: 'center',
   },
   titleArea: {
     flex: 1,
     justifyContent: 'center',
-    paddingVertical: 14,
+    paddingVertical: 12,
     paddingRight: 16,
   },
   box: {
@@ -85,8 +86,8 @@ const styles = StyleSheet.create({
     borderColor: '#4F46E5',
   },
   title: {
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: layout.itemText,
+    lineHeight: 21,
   },
   titleDone: {
     textDecorationLine: 'line-through',

@@ -25,13 +25,13 @@ Order: Today, Coming up (nearest first), Days since (newest start first), Passed
 | File in `src/features/day-count/` | Job |
 |---|---|
 | `day-count-api.ts` | One function per endpoint, and the types |
-| `use-day-counts.ts` | Loads, saves and deletes; puts the dates in groups |
+| `use-day-counts.ts` | Adds, edits and deletes; puts the dates in groups |
 | `day-count-card.tsx` | One date |
 | `day-count-form.tsx` | The sheet to add or edit |
 | `choice.tsx`, `emoji-field.tsx`, `date-field.tsx` | Parts of the form |
 | `dates.ts` | Changes `2027-02-05` to a date and back |
 
-The screen is `src/app/(tabs)/day-count.tsx`. Shared with tasks: `swipe-to-delete.tsx` and `undo-bar.tsx` in `src/components/`, `use-undo-delete.ts` and `use-refresh-on-open.ts` in `src/hooks/`.
+The screen is `src/app/(tabs)/day-count.tsx`. Shared with tasks: `swipe-to-delete.tsx` and `undo-bar.tsx` in `src/components/`, and `use-api-list.ts` in `src/hooks/` (loading, saving, errors, refreshing and UNDO).
 
 | Action | API call |
 |---|---|

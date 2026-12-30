@@ -17,7 +17,9 @@ import { UndoBar } from '@/components/undo-bar';
 import { EditTaskModal } from '@/features/tasks/edit-task-modal';
 import { TaskRow } from '@/features/tasks/task-row';
 import { useBrandColors } from '@/constants/brand';
-import { useTasks, type Task } from '@/features/tasks/use-tasks';
+import { layout } from '@/constants/layout';
+import type { Task } from '@/features/tasks/tasks-api';
+import { useTasks } from '@/features/tasks/use-tasks';
 
 // Design: docs/planning/daily-tasks/README.md
 export default function TasksScreen() {
@@ -178,9 +180,9 @@ const styles = StyleSheet.create({
   list: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: 600,
+    maxWidth: layout.maxWidth,
     alignSelf: 'center',
-    padding: 20,
+    padding: layout.side,
     gap: 8,
   },
   header: {
@@ -191,7 +193,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   title: {
-    fontSize: 30,
+    fontSize: layout.title,
     fontWeight: '700',
   },
   left: {

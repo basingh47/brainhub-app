@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SwipeToDelete } from '@/components/swipe-to-delete';
 import { useBrandColors } from '@/constants/brand';
+import { layout } from '@/constants/layout';
 import { showDate } from '@/features/day-count/dates';
 import type { DayCount } from '@/features/day-count/day-count-api';
 
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   name: {
-    fontSize: 16,
+    fontSize: layout.itemText,
     fontWeight: '600',
   },
   todayName: {

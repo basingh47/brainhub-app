@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { UndoBar } from '@/components/undo-bar';
 import { useBrandColors } from '@/constants/brand';
+import { layout } from '@/constants/layout';
 import type { DayCount } from '@/features/day-count/day-count-api';
 import { DayCountCard } from '@/features/day-count/day-count-card';
 import { DayCountForm } from '@/features/day-count/day-count-form';
@@ -131,10 +132,10 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: 600,
+    maxWidth: layout.maxWidth,
     alignSelf: 'center',
     gap: 8,
-    padding: 20,
+    padding: layout.side,
   },
   header: {
     flexDirection: 'row',
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    fontSize: 30,
+    fontSize: layout.title,
     fontWeight: '700',
   },
   add: {

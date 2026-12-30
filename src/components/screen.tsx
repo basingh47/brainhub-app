@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBrandColors } from '@/constants/brand';
+import { layout } from '@/constants/layout';
 
 type Props = PropsWithChildren<{ title: string; subtitle?: string }>;
 
@@ -27,13 +28,13 @@ const styles = StyleSheet.create({
   },
   content: {
     width: '100%',
-    maxWidth: 600,
+    maxWidth: layout.maxWidth,
     alignSelf: 'center',
-    padding: 24,
+    padding: layout.side,
     gap: 16,
   },
   title: {
-    fontSize: 30,
+    fontSize: layout.title,
     fontWeight: '700',
   },
   subtitle: {

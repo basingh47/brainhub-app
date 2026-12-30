@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { useBrandColors } from '@/constants/brand';
+import { layout } from '@/constants/layout';
 
 function greetingFor(hour: number) {
   if (hour < 12) return 'Good morning';
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderRadius: 16,
-    padding: 20,
+    padding: 16,
     gap: 12,
   },
   cardHeader: {
@@ -57,10 +58,10 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   cardTitle: {
-    fontSize: 16,
+    fontSize: layout.itemText,
     fontWeight: '600',
   },
   cardText: {
-    fontSize: 16,
+    fontSize: layout.itemText,
   },
 });

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useBrandColors } from '@/constants/brand';
-import type { Task } from '@/features/tasks/use-tasks';
+import type { Task } from '@/features/tasks/tasks-api';
 
 type Props = {
   task: Task;
