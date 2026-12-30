@@ -18,6 +18,10 @@ The Tasks tab is your to-do list, with the same tasks as on the website.
 | Delete | Swipe left and tap "Delete". "UNDO" shows for 5 seconds |
 | Refresh | Pull the list down. It also refreshes when you open the tab or the app |
 
+![Tasks tab, a row swiped to delete, and the edit window](images/daily-tasks.png)
+
+Left to right: the list with "Completed today" open, a row swiped left, the edit window in dark.
+
 ## How it works
 
 | File | Job |
@@ -44,6 +48,7 @@ All endpoints: [API doc in the hub](https://github.com/basingh47/brainhub/blob/m
 - **Which tasks:** the API sends open tasks and tasks completed today. Tasks completed on an earlier day are hidden, the same as on the website.
 - **Edit:** the window stays open with an error if saving fails, so the text is not lost.
 - **Tick:** shows at once. If saving fails, the tick is taken back and an error shows.
+- **Swipe:** the first direction of the finger decides. Left starts the swipe; up, down or right is a scroll. Why we do not use the library's swipe: [Lists in the code rules](../workflow/code-rules.md#lists).
 - **Delete with UNDO:** the API cannot bring a task back, so the app hides the task and only sends the delete when UNDO is no longer possible: after 5 seconds, when you delete another task, leave the tab, or put the app in the background. If the delete fails, the task comes back.
 - **Token no longer valid (`401`):** you go back to the login screen.
 

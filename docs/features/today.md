@@ -17,6 +17,10 @@ The first tab: a small part of each feature on one screen, like the dashboard on
 
 "See all" opens the tab of that card. Pull the screen down to refresh. It also refreshes when you open the tab or the app.
 
+![Today tab in light and dark](images/today.png)
+
+Left to right: light, dark.
+
 ## How it works
 
 | File | Job |

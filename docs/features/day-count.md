@@ -20,6 +20,10 @@ The Day count tab shows the days **left** until a date (a trip, a birthday) and 
 
 Order: Today, Coming up (nearest first), Days since (newest start first), Passed (closed at first).
 
+![Day count tab, the form, and dark](images/day-count.png)
+
+Left to right: the list, the form to edit a date, dark with "Passed" open. On the phone, the date field opens the phone's own picker.
+
 ## How it works
 
 | File in `src/features/day-count/` | Job |
@@ -43,7 +47,7 @@ The screen is `src/app/(tabs)/day-count.tsx`. Shared with tasks: `swipe-to-delet
 
 - **Counting:** Laravel counts (`days`, `count_parts`), so web and app show the same number. The app only sorts and groups. A count with more than one part is short on the card: `1y 4m 13d`.
 - **Date picker:** the phone's own picker, from `@expo/ui`. It does not exist on web, so `date-field.web.tsx` uses the browser's date box.
-- **UNDO:** works the same as in [daily tasks](daily-tasks.md).
+- **Swipe and UNDO:** work the same as in [daily tasks](daily-tasks.md).
 
 ## Tests
 
