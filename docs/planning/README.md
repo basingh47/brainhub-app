@@ -7,3 +7,4 @@ Designs and notes for app features. How a built feature works now: [features/](.
 | Authentication v1 (design) | Built | [authentication/](authentication/README.md) |
 | Daily tasks v1 (design) | Built | [daily-tasks/](daily-tasks/README.md) |
 | Day count v1 (design) | Built | [day-count/](day-count/README.md) |
+| Habits v1 (design) | Draft | [habits/](habits/README.md) |
