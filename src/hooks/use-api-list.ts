@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { useSession } from '@/features/auth/session';
+import { useApiError } from '@/hooks/use-api-error';
 import { useRefreshOnOpen } from '@/hooks/use-refresh-on-open';
 import { useUndoDelete } from '@/hooks/use-undo-delete';
-import { ApiError } from '@/lib/api';
 
 // A list from the API: loading, refreshing, saving, errors, and delete with UNDO.
 // getList and deleteItem must be functions from a feature API file, not made inside a component.
@@ -11,24 +11,12 @@ export function useApiList<Item extends { id: number }>(
   getList: (token?: string) => Promise<Item[]>,
   deleteItem: (id: number, token?: string) => Promise<void>,
 ) {
-  const { token: savedToken, logOut } = useSession();
+  const { token: savedToken } = useSession();
   const token = savedToken ?? undefined;
 
   const [items, setItems] = useState<Item[] | null>(null); // null = not loaded yet
-  const [error, setError] = useState('');
+  const { error, setError, handleError } = useApiError();
   const changes = useRef(0); // goes up on every saved change, so load() can spot an outdated list
-
-  const handleError = useCallback(
-    (e: unknown) => {
-      // The token no longer works: back to the login screen
-      if (e instanceof ApiError && e.status === 401) {
-        logOut();
-        return;
-      }
-      setError(e instanceof ApiError ? e.message : 'Something went wrong. Please try again.');
-    },
-    [logOut],
-  );
 
   const load = useCallback(async () => {
     try {
@@ -43,7 +31,7 @@ export function useApiList<Item extends { id: number }>(
     } catch (e) {
       handleError(e);
     }
-  }, [getList, token, handleError]);
+  }, [getList, token, setError, handleError]);
 
   const sendDelete = useCallback((id: number) => deleteItem(id, token), [deleteItem, token]);
   const undo = useUndoDelete(sendDelete, handleError);
@@ -82,6 +70,7 @@ export function useApiList<Item extends { id: number }>(
     change,
     save,
     remove,
+    sendDelete: undo.sendDelete, // ends the UNDO time now
     undoDelete: undo.undoDelete,
   };
 }

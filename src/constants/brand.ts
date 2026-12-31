@@ -11,6 +11,10 @@ const light = {
   error: '#DC2626',
   task: '#4F46E5',
   habits: '#059669',
+  habitsStrong: '#047857', // buttons, ticks and text: white on "habits" is hard to read
+  onHabitsStrong: '#FFFFFF',
+  missed: '#BE123C',
+  missedBackground: '#FFE4E6',
   dayCount: '#F59E0B',
   onDayCount: '#1E1B4B', // text on dayCount
   dayCountNumber: '#1E1B4B',
@@ -29,6 +33,10 @@ const dark: typeof light = {
   error: '#F87171',
   task: '#818CF8',
   habits: '#34D399',
+  habitsStrong: '#34D399',
+  onHabitsStrong: '#0F172A',
+  missed: '#FDA4AF',
+  missedBackground: '#4C1D2F',
   dayCount: '#F59E0B',
   onDayCount: '#1E1B4B',
   dayCountNumber: '#FBBF24',
