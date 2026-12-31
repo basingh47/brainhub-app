@@ -34,9 +34,9 @@ Left to right: the list, the form to edit a date, dark with "Passed" open. On th
 | `coming-up-card.tsx` | The "Coming up" card on the [Today tab](today.md) |
 | `day-count-form.tsx` | The sheet to add or edit |
 | `choice.tsx`, `emoji-field.tsx`, `date-field.tsx` | Parts of the form |
-| `dates.ts` | Changes `2027-02-05` to a date and back; "day" or "days" |
+| `dates.ts` | Shows a date as "Fri, 5 Feb 2027"; "day" or "days" |
 
-The screen is `src/app/(tabs)/day-count.tsx`. Shared with tasks: `swipe-to-delete.tsx` and `undo-bar.tsx` in `src/components/`, and `use-api-list.ts` in `src/hooks/` (loading, saving, errors, refreshing and UNDO).
+The screen is `src/app/(tabs)/day-count.tsx`. Shared with other features: `swipe-to-delete.tsx`, `undo-bar.tsx` and `form-sheet.tsx` in `src/components/`, `dates.ts` in `src/lib/` (changes `2027-02-05` to a date and back), and `use-api-list.ts` in `src/hooks/` (loading, saving, errors, refreshing and UNDO).
 
 | Action | API call |
 |---|---|

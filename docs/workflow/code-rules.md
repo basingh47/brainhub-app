@@ -10,10 +10,11 @@ src/
 ├── features/       one folder per feature
 │   ├── auth/       session.tsx, session-storage.ts
 │   ├── day-count/  day-count-api.ts, use-day-counts.ts, day-count-card.tsx, …
+│   ├── habits/     habits-api.ts, use-habits.ts, use-habit-sheet.ts, week-table.tsx, …
 │   └── tasks/      tasks-api.ts, use-tasks.ts, task-row.tsx
-├── components/     UI shared by several features (Screen, DashboardCard, SwipeToDelete, UndoBar)
-├── hooks/          hooks shared by several features (use-color-scheme, use-api-list)
-├── lib/            helpers without UI (api.ts)
+├── components/     UI shared by several features (Screen, DashboardCard, FormSheet, ProgressBar, SwipeToDelete, UndoBar)
+├── hooks/          hooks shared by several features (use-color-scheme, use-api-list, use-api-error)
+├── lib/            helpers without UI (api.ts, dates.ts)
 └── constants/      colours (brand.ts), sizes that are the same on every tab (layout.ts)
 ```
 
@@ -39,7 +40,7 @@ tasks.tsx  use-tasks.ts  tasks-api.ts    lib/api.ts
 
 1. **Screens never call the API.** They use a hook.
 2. **All API calls go through `api()`** in `src/lib/api.ts`. Never use `fetch` directly.
-3. **A feature does not import from another feature.** Shared code goes in `components/`, `hooks/` or `lib/`. Only exception: every feature, and `use-api-list.ts`, may use the login session from `auth`.
+3. **A feature does not import from another feature.** Shared code goes in `components/`, `hooks/` or `lib/`. Only exception: every feature, and the shared hooks `use-api-list.ts` and `use-api-error.ts`, may use the login session from `auth`.
 4. **Share code when it is needed a second time**, not before.
 5. **One file, one job.** Think about splitting a file at around 200 lines.
 6. **No hardcoded colours** in screens or components. Use `useBrandColors()`; add missing colours to `src/constants/brand.ts`, for light and dark.

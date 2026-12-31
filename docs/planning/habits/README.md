@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft, not built yet. Needs the habits API from `brainhub-web` first |
+| Status | Built. How it works now: [features/habits.md](../../features/habits.md) |
 | What and why | [PRD in the BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) |
 | How it is built | [Technical plan in the hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md): logic and API |
 | Last updated | 2026-12-31 |
@@ -57,12 +57,12 @@ A sheet from the bottom. Save is off until there is a name and at least one day.
 
 Today's habits. Tap a box to tick, like the tasks card. "See all" opens the Habits tab.
 
-## To build here
+## Built here
 
-- [ ] `src/features/habits/`: API calls, `use-habits.ts`, sheet, form, card
-- [ ] Habits tab, and a Manage habits screen
-- [ ] Today tab: replace the fixed text with the card
-- [ ] Use again: `SwipeToDelete`, `UndoBar`, `useUndoDelete`, `DashboardCard`
-- [ ] A darker green (`#047857`) with white text for buttons and ticks in light mode: white on `#059669` is hard to read
-- [ ] An edit can return a **new `id`**: use the one from the answer
-- [ ] `docs/features/habits.md` with screenshots
+- [x] `src/features/habits/`: API calls, `use-habits.ts`, sheet, form, card
+- [x] Habits tab, and a Manage habits screen
+- [x] Today tab: replace the fixed text with the card
+- [x] Use again: `SwipeToDelete`, `UndoBar`, `useUndoDelete`, `DashboardCard`
+- [x] A darker green (`#047857`) with white text for buttons and ticks in light mode: white on `#059669` is hard to read
+- [x] An edit can return a **new `id`**: use the one from the answer
+- [x] `docs/features/habits.md` with screenshots

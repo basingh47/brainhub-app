@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | In the app since v0.1.0 |
-| Last updated | 2026-12-30 |
+| Status | In the app since v0.1.0. The habits card is not in a release yet |
+| Last updated | 2026-12-31 |
 
 ## What it does
 
@@ -12,8 +12,8 @@ The first tab: a small part of each feature on one screen, like the dashboard on
 | Card | Shows | You can |
 |---|---|---|
 | Today's tasks | How many are left and done, and the first 3 open tasks | Tap the box to tick. Tap the title to open Tasks |
+| Today's habits | The habits planned for today | Tap the box to tick or untick |
 | Coming up | The next 3 dates, nearest first, starting with today | Only read |
-| Habits | A fixed text, until Habits is built | |
 
 "See all" opens the tab of that card. Pull the screen down to refresh. It also refreshes when you open the tab or the app.
 
@@ -28,16 +28,17 @@ Left to right: light, dark.
 | `src/app/(tabs)/index.tsx` | Calls the hooks and places the cards |
 | `src/components/dashboard-card.tsx` | The frame of every card: title, "See all", loading and error |
 | `src/features/tasks/tasks-card.tsx` | "Today's tasks" |
+| `src/features/habits/habits-card.tsx` | "Today's habits" |
 | `src/features/day-count/coming-up-card.tsx` | "Coming up" |
 
-- **No API of its own:** it uses `GET /tasks` and `GET /day-counts`, with the same hooks as the tabs (`useTasks`, `useDayCounts`). Both requests run at the same time.
+- **No API of its own:** it uses `GET /tasks`, `GET /habits/sheet` and `GET /day-counts`, with the same hooks as the tabs (`useTasks`, `useHabitSheet`, `useDayCounts`). The requests run at the same time.
 - **One card can fail alone:** each card has its own loading, error and "Try again".
 
 A new feature adds its own card in `src/features/<name>/`, inside a `DashboardCard`.
 
 ## Tests
 
-None yet: this repo has no test setup. Check by hand: tick a task and see it on the Tasks tab, add a date and see it under "Coming up", and open the app without internet (both cards show an error).
+None yet: this repo has no test setup. Check by hand: tick a task and see it on the Tasks tab, tick a habit and see it on the Habits tab, add a date and see it under "Coming up", and open the app without internet (every card shows an error).
 
 ## Known limitations
 
