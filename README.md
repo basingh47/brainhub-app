@@ -10,7 +10,7 @@ The phone app of BrainHub, my personal app for organising life. Built with **Exp
 | Today | ✅ Dashboard: open tasks, today's habits and next dates |
 | Tasks | ✅ Add, tick, edit, delete with UNDO |
 | Day count | ✅ Days left and days since |
-| Habits | ✅ Week sheet: tick, add, edit, delete with UNDO (not in a release yet) |
+| Habits | ✅ Week sheet: tick, add, edit, delete with UNDO |
 
 Release notes: [CHANGELOG.md](CHANGELOG.md). Order and plans: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
 

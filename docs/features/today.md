@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In the app since v0.1.0. The habits card is not in a release yet |
+| Status | In the app since v0.1.0. The habits card since v0.2.0 |
 | Last updated | 2026-12-31 |
 
 ## What it does

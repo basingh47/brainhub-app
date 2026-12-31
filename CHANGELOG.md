@@ -1,6 +1,38 @@
 # BrainHub app release notes
 
-Newest release first. The app has its own version number, separate from the website. Versions are `0.x` until tasks, habits and day count all work.
+Newest release first. The app has its own version number, separate from the website. Versions are `0.x` while the app is still in development.
+
+## v0.2.0: habits (2026-12-31)
+
+Tick your habits on your phone. Tasks, habits and day count now all work in the app.
+
+### New
+
+- **Habits:** a sheet for this week, Monday to Sunday. Tap a box to tick it, tap again to untick it
+- **Missed days:** a planned day without a tick becomes a cross. You can still tick it until the week is over
+- **Old weeks:** look back with the arrows. Old weeks cannot be changed
+- **Manage habits:** add, edit and delete habits, and choose their days. Swipe left to delete, with UNDO for 5 seconds
+- **Today:** a card with today's habits, where you can also tick them
+
+### Changed
+
+- The "Routine" tab is now called "Habits"
+
+### Security
+
+- Updated the `ws` package to fix a security warning
+
+### Not included yet
+
+- Using the app without internet
+- Creating an account or resetting a forgotten password
+- iPhone version and Google Play
+
+### For developers
+
+- Needs `brainhub-web` v0.4.0 or newer on the live site, for `/api/habits`
+- No new packages or environment variables
+- How it works: [docs/features/habits.md](docs/features/habits.md)
 
 ## v0.1.0: first app release (2026-12-30)
 
