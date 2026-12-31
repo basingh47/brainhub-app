@@ -20,7 +20,7 @@ What to build in **this repo**. The rules live in the hub; the website has its o
 | **Header** | today's date, title, "Manage" |
 | **Week bar** | `‹ ›`, "7 of 10 done", progress bar. `›` is off in the current week |
 | **Day row** | Mon to Sun with the date, today is green |
-| **Habits** | the name, then seven boxes below it, big enough to tap |
+| **Habits** | the name and its result ("3/4" is done / planned until today), then seven boxes below, big enough to tap |
 | **Legend** | what the signs mean |
 
 | Box | Meaning | Tap |
@@ -33,9 +33,9 @@ What to build in **this repo**. The rules live in the hub; the website has its o
 
 An old week is only to look at. Pull down to refresh.
 
-| No habits yet | No internet |
-|---|---|
-| ![Sheet without habits](images/empty.png) | ![Sheet without internet](images/no-internet.png) |
+| All done today | No habits yet | No internet |
+|---|---|---|
+| ![Everything done today](images/all-done.png) | ![Sheet without habits](images/empty.png) | ![Sheet without internet](images/no-internet.png) |
 
 ## 2. Manage habits
 
@@ -45,9 +45,9 @@ An old week is only to look at. Pull down to refresh.
 
 Same as Tasks and Day count: tap to edit, swipe left to delete, then UNDO for 5 seconds. So the app does not ask first, like the website does.
 
-| New | Edit | Error |
-|---|---|---|
-| ![New habit](images/new.png) | ![Edit habit](images/edit.png) | ![No day chosen](images/error.png) |
+| New | Edit | No day | Same name |
+|---|---|---|---|
+| ![New habit](images/new.png) | ![Edit habit](images/edit.png) | ![No day chosen](images/error.png) | ![Name already used](images/same-name.png) |
 
 A sheet from the bottom. Save is off until there is a name and at least one day.
 
