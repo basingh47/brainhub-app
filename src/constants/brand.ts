@@ -10,7 +10,7 @@ const light = {
   border: '#CBD5E1',
   error: '#DC2626',
   task: '#4F46E5',
-  routine: '#059669',
+  habits: '#059669',
   dayCount: '#F59E0B',
   onDayCount: '#1E1B4B', // text on dayCount
   dayCountNumber: '#1E1B4B',
@@ -28,7 +28,7 @@ const dark: typeof light = {
   border: '#334155',
   error: '#F87171',
   task: '#818CF8',
-  routine: '#34D399',
+  habits: '#34D399',
   dayCount: '#F59E0B',
   onDayCount: '#1E1B4B',
   dayCountNumber: '#FBBF24',

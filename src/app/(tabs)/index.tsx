@@ -33,7 +33,7 @@ export default function TodayScreen() {
     <Screen title={greetingFor(now.getHours())} subtitle={today} onRefresh={handleRefresh}>
       <TasksCard tasks={tasks.tasks} error={tasks.error} onToggle={tasks.toggleTask} onRetry={tasks.load} />
       <ComingUpCard dates={nextDates} error={dayCounts.error} onRetry={dayCounts.load} />
-      <DashboardCard title="Routine" href="/routine" color={colors.routine}>
+      <DashboardCard title="Habits" href="/habits" color={colors.habits}>
         <Text style={[styles.text, { color: colors.muted }]}>Your habits for today will show here.</Text>
       </DashboardCard>
     </Screen>

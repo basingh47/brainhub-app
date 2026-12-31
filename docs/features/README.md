@@ -11,4 +11,4 @@ Each doc shows the screens. The pictures are in [images/](images/), one file per
 | Daily tasks | v0.1.0 | [daily-tasks.md](daily-tasks.md) |
 | Day count | v0.1.0 | [day-count.md](day-count.md) |
 
-Routine is still empty.
+Habits is still empty.

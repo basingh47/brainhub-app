@@ -13,7 +13,7 @@ The first tab: a small part of each feature on one screen, like the dashboard on
 |---|---|---|
 | Today's tasks | How many are left and done, and the first 3 open tasks | Tap the box to tick. Tap the title to open Tasks |
 | Coming up | The next 3 dates, nearest first, starting with today | Only read |
-| Routine | A fixed text, until Routine is built | |
+| Habits | A fixed text, until Habits is built | |
 
 "See all" opens the tab of that card. Pull the screen down to refresh. It also refreshes when you open the tab or the app.
 

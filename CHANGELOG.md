@@ -1,6 +1,6 @@
 # BrainHub app release notes
 
-Newest release first. The app has its own version number, separate from the website. Versions are `0.x` until tasks, routine and day count all work.
+Newest release first. The app has its own version number, separate from the website. Versions are `0.x` until tasks, habits and day count all work.
 
 ## v0.1.0: first app release (2026-12-30)
 
