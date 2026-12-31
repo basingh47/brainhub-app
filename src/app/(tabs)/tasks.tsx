@@ -13,6 +13,7 @@ import {
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ProgressBar } from '@/components/progress-bar';
 import { UndoBar } from '@/components/undo-bar';
 import { EditTaskModal } from '@/features/tasks/edit-task-modal';
 import { TaskRow } from '@/features/tasks/task-row';
@@ -63,8 +64,8 @@ export default function TasksScreen() {
           <Text style={[styles.small, { color: colors.muted }]}>
             <Text style={[styles.left, { color: colors.task }]}>{open.length} left</Text> · {done.length} done
           </Text>
-          <View style={[styles.track, { backgroundColor: colors.border }]}>
-            <View style={[styles.bar, { backgroundColor: colors.task, width: `${(done.length / total) * 100}%` }]} />
+          <View style={styles.progress}>
+            <ProgressBar done={done.length} total={total} color={colors.task} />
           </View>
           {open.length === 0 && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
         </>
@@ -200,15 +201,8 @@ const styles = StyleSheet.create({
   left: {
     fontWeight: '600',
   },
-  track: {
-    height: 6,
+  progress: {
     marginTop: 8,
-    borderRadius: 3,
-    overflow: 'hidden',
-  },
-  bar: {
-    height: 6,
-    borderRadius: 3,
   },
   allDone: {
     marginTop: 24,

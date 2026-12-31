@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useBrandColors } from '@/constants/brand';
-import { showDate, toDate, toText } from '@/features/day-count/dates';
+import { showDate } from '@/features/day-count/dates';
+import { toDate, toText } from '@/lib/dates';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export type DateFieldProps = { value: string; onChange: (value: string) => void };

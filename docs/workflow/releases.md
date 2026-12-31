@@ -38,6 +38,6 @@ Copy this for every release and tick it off in order.
 |---|---|
 | Bug or security fix | `v0.1.0` → `v0.1.1` |
 | New feature | `v0.1.1` → `v0.2.0` |
-| Tasks, routine and day count all work | `v1.0.0` |
+| The app is no longer in development (the owner decides) | `v1.0.0` |
 
 Never move or reuse a tag that is already published: make a new version instead.

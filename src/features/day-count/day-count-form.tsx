@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
+import { FormSheet } from '@/components/form-sheet';
 import { useBrandColors } from '@/constants/brand';
 import { Choice } from '@/features/day-count/choice';
 import { DateField } from '@/features/day-count/date-field';
-import { toText } from '@/features/day-count/dates';
 import type { DayCount, DayCountInput } from '@/features/day-count/day-count-api';
 import { EmojiField } from '@/features/day-count/emoji-field';
+import { toText } from '@/lib/dates';
 
 const TYPES = [
   { value: 'left', label: 'Days left' },
@@ -31,7 +31,6 @@ type Props = {
 // The sheet at the bottom to add or edit a date.
 export function DayCountForm({ date, error, onSave, onClose }: Props) {
   const colors = useBrandColors();
-  const insets = useSafeAreaInsets();
   const [input, setInput] = useState<DayCountInput>({
     name: date?.name ?? '',
     emoji: date?.emoji ?? null,
@@ -44,10 +43,9 @@ export function DayCountForm({ date, error, onSave, onClose }: Props) {
   const [hasFailed, setHasFailed] = useState(false);
 
   const change = (changes: Partial<DayCountInput>) => setInput((current) => ({ ...current, ...changes }));
-  const canSave = input.name.trim() !== '' && !isSaving;
 
   async function handleSave() {
-    if (!canSave) return;
+    if (isSaving) return;
     setIsSaving(true);
     setHasFailed(false);
     const isSaved = await onSave({
@@ -67,115 +65,66 @@ export function DayCountForm({ date, error, onSave, onClose }: Props) {
   const label = [styles.label, { color: colors.text }];
 
   return (
-    <Modal transparent animationType="fade" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior="padding" style={styles.screen}>
-        {/* Tap above the sheet to close it */}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Close"
-          onPress={onClose}
-          style={[StyleSheet.absoluteFill, { backgroundColor: colors.backdrop }]}
+    <FormSheet
+      title={date ? 'Edit date' : 'New date'}
+      color={colors.dayCount}
+      onColor={colors.onDayCount}
+      error={hasFailed ? error : ''}
+      canSave={input.name.trim() !== ''}
+      isSaving={isSaving}
+      onSave={handleSave}
+      onClose={onClose}>
+      <Choice options={TYPES} value={input.type} onChange={(type) => change({ type })} />
+
+      <View style={styles.field}>
+        <Text style={label}>Name</Text>
+        <TextInput
+          accessibilityLabel="Name"
+          placeholder="Goa trip"
+          placeholderTextColor={colors.muted}
+          value={input.name}
+          onChangeText={(name) => change({ name })}
+          returnKeyType="done"
+          maxLength={255}
+          style={[styles.input, { color: colors.text, borderColor: colors.border }]}
         />
+      </View>
 
-        <View style={[styles.sheet, { backgroundColor: colors.card }]}>
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.content, { paddingBottom: 20 + insets.bottom }]}>
-            <Text style={[styles.heading, { color: colors.title }]}>{date ? 'Edit date' : 'New date'}</Text>
+      <View style={styles.field}>
+        <Text style={label}>Emoji</Text>
+        <EmojiField value={input.emoji ?? ''} onChange={(emoji) => change({ emoji })} />
+      </View>
 
-            <Choice options={TYPES} value={input.type} onChange={(type) => change({ type })} />
+      <View style={styles.field}>
+        <Text style={label}>Date</Text>
+        <DateField value={input.date} onChange={(value) => change({ date: value })} />
+      </View>
 
-            <View style={styles.field}>
-              <Text style={label}>Name</Text>
-              <TextInput
-                accessibilityLabel="Name"
-                placeholder="Goa trip"
-                placeholderTextColor={colors.muted}
-                value={input.name}
-                onChangeText={(name) => change({ name })}
-                returnKeyType="done"
-                maxLength={255}
-                style={[styles.input, { color: colors.text, borderColor: colors.border }]}
-              />
-            </View>
+      <View style={styles.field}>
+        <Text style={label}>Show as</Text>
+        <Choice options={FORMATS} value={input.format} onChange={(format) => change({ format })} />
+      </View>
 
-            <View style={styles.field}>
-              <Text style={label}>Emoji</Text>
-              <EmojiField value={input.emoji ?? ''} onChange={(emoji) => change({ emoji })} />
-            </View>
-
-            <View style={styles.field}>
-              <Text style={label}>Date</Text>
-              <DateField value={input.date} onChange={(value) => change({ date: value })} />
-            </View>
-
-            <View style={styles.field}>
-              <Text style={label}>Show as</Text>
-              <Choice options={FORMATS} value={input.format} onChange={(format) => change({ format })} />
-            </View>
-
-            {input.type === 'left' && (
-              <View style={styles.repeat}>
-                <View style={styles.repeatText}>
-                  <Text style={label}>Repeat every year</Text>
-                  <Text style={{ color: colors.muted }}>For birthdays and anniversaries</Text>
-                </View>
-                <Switch
-                  accessibilityLabel="Repeat every year"
-                  value={input.repeats_yearly}
-                  onValueChange={(repeats_yearly) => change({ repeats_yearly })}
-                  trackColor={{ true: colors.dayCount, false: colors.border }}
-                  thumbColor={colors.onDanger}
-                />
-              </View>
-            )}
-
-            {hasFailed && error !== '' && (
-              <Text accessibilityRole="alert" style={{ color: colors.error }}>
-                {error}
-              </Text>
-            )}
-
-            <View style={styles.buttons}>
-              <Pressable accessibilityRole="button" onPress={onClose} style={styles.button}>
-                <Text style={[styles.buttonText, { color: colors.muted }]}>Cancel</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                disabled={!canSave}
-                onPress={handleSave}
-                style={[styles.button, styles.save, { backgroundColor: colors.dayCount }, !canSave && styles.disabled]}>
-                <Text style={[styles.buttonText, { color: colors.onDayCount }]}>{isSaving ? 'Saving…' : 'Save'}</Text>
-              </Pressable>
-            </View>
-          </ScrollView>
+      {input.type === 'left' && (
+        <View style={styles.repeat}>
+          <View style={styles.repeatText}>
+            <Text style={label}>Repeat every year</Text>
+            <Text style={{ color: colors.muted }}>For birthdays and anniversaries</Text>
+          </View>
+          <Switch
+            accessibilityLabel="Repeat every year"
+            value={input.repeats_yearly}
+            onValueChange={(repeats_yearly) => change({ repeats_yearly })}
+            trackColor={{ true: colors.dayCount, false: colors.border }}
+            thumbColor={colors.onDanger}
+          />
         </View>
-      </KeyboardAvoidingView>
-    </Modal>
+      )}
+    </FormSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    justifyContent: 'flex-end',
-  },
-  sheet: {
-    width: '100%',
-    maxWidth: 600,
-    maxHeight: '92%',
-    alignSelf: 'center',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-  },
-  content: {
-    gap: 16,
-    padding: 20,
-  },
-  heading: {
-    fontSize: 22,
-    fontWeight: '700',
-  },
   field: {
     gap: 8,
   },
@@ -198,26 +147,5 @@ const styles = StyleSheet.create({
   repeatText: {
     flex: 1,
     gap: 2,
-  },
-  buttons: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  button: {
-    minHeight: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-    borderRadius: 12,
-  },
-  save: {
-    flex: 1,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  disabled: {
-    opacity: 0.5,
   },
 });

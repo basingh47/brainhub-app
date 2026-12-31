@@ -13,7 +13,7 @@ function tabIcon(name: SymbolViewProps['name']) {
 
 const todayIcon = tabIcon({ ios: 'house', android: 'home', web: 'home' });
 const tasksIcon = tabIcon({ ios: 'checklist', android: 'checklist', web: 'checklist' });
-const routineIcon = tabIcon({ ios: 'repeat', android: 'repeat', web: 'repeat' });
+const habitsIcon = tabIcon({ ios: 'repeat', android: 'repeat', web: 'repeat' });
 const dayCountIcon = tabIcon({ ios: 'hourglass', android: 'hourglass_empty', web: 'hourglass_empty' });
 const profileIcon = tabIcon({ ios: 'person', android: 'person', web: 'person' });
 
@@ -31,7 +31,7 @@ export default function TabsLayout() {
       }}>
       <Tabs.Screen name="index" options={{ title: 'Today', tabBarIcon: todayIcon }} />
       <Tabs.Screen name="tasks" options={{ title: 'Tasks', tabBarIcon: tasksIcon }} />
-      <Tabs.Screen name="routine" options={{ title: 'Routine', tabBarIcon: routineIcon }} />
+      <Tabs.Screen name="habits" options={{ title: 'Habits', tabBarIcon: habitsIcon }} />
       <Tabs.Screen name="day-count" options={{ title: 'Day count', tabBarIcon: dayCountIcon }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: profileIcon }} />
     </Tabs>

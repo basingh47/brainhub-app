@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { DashboardCard } from '@/components/dashboard-card';
+import { ProgressBar } from '@/components/progress-bar';
 import { useBrandColors } from '@/constants/brand';
 import { layout } from '@/constants/layout';
 import type { Task } from '@/features/tasks/tasks-api';
@@ -31,8 +32,8 @@ export function TasksCard({ tasks, error, onToggle, onRetry }: Props) {
           <Text style={[styles.small, { color: colors.muted }]}>
             <Text style={[styles.left, { color: colors.task }]}>{open.length} left</Text> · {doneCount} done
           </Text>
-          <View style={[styles.track, { backgroundColor: colors.border }]}>
-            <View style={[styles.bar, { backgroundColor: colors.task, width: `${(doneCount / total) * 100}%` }]} />
+          <View style={styles.progress}>
+            <ProgressBar done={doneCount} total={total} color={colors.task} />
           </View>
           {open.length === 0 && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
         </>
@@ -68,16 +69,9 @@ const styles = StyleSheet.create({
   left: {
     fontWeight: '600',
   },
-  track: {
-    height: 6,
+  progress: {
     marginTop: 8,
     marginBottom: 4,
-    borderRadius: 3,
-    overflow: 'hidden',
-  },
-  bar: {
-    height: 6,
-    borderRadius: 3,
   },
   allDone: {
     marginTop: 12,

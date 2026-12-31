@@ -10,5 +10,4 @@ Each doc shows the screens. The pictures are in [images/](images/), one file per
 | Today (dashboard) | v0.1.0 | [today.md](today.md) |
 | Daily tasks | v0.1.0 | [daily-tasks.md](daily-tasks.md) |
 | Day count | v0.1.0 | [day-count.md](day-count.md) |
-
-Routine is still empty.
+| Habits | v0.2.0 | [habits.md](habits.md) |
