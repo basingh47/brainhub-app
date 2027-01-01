@@ -6,10 +6,10 @@ How it works now: [features/habits.md](../../features/habits.md)
 
 ### v1
 
-Built, not in a release yet. First the website release after v0.4.0 must be live.
+Everything is built, in v0.3.0. First `brainhub-web` v0.5.0 must be live.
 
 - [ ] Try it on a real phone: scroll, swipe and the arrows on Manage habits
-- [ ] Release
+- [ ] Release v0.3.0
 
 ## To do
 
@@ -25,10 +25,10 @@ After v1 is finished. First the plan in the hub.
 
 ### v1
 
-- [x] **Order:** own order, ↑ ↓ on Manage habits (next release)
-- [x] **Cross:** tap today: empty → ✓ → ✗ → empty, also on the Today card (next release)
-- [x] **Lock:** only today and yesterday can be changed (next release)
-- [x] **Edit:** new days count from today (next release)
+- [x] **Order:** own order, ↑ ↓ on Manage habits (v0.3.0)
+- [x] **Cross:** tap today: empty → ✓ → ✗ → empty, also on the Today card (v0.3.0)
+- [x] **Lock:** only today and yesterday can be changed (v0.3.0)
+- [x] **Edit:** new days count from today (v0.3.0)
 - [x] Habits tab: sheet for this week, old weeks (v0.2.0)
 - [x] Manage habits: add, edit, delete with UNDO (v0.2.0)
 - [x] "Today's habits" card on the Today tab (v0.2.0)

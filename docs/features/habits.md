@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In the app since v0.2.0. ✗, locked days and own order: built, not in a release yet. They need the website release after v0.4.0 |
+| Status | In the app since v0.2.0. ✗, locked days and own order since v0.3.0. Needs `brainhub-web` v0.5.0 or newer |
 | Plan | [design](../planning/habits/v1/README.md); [PRD](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) and [technical plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md) in the BrainHub hub |
 | Last updated | 2027-01-01 |
 
