@@ -109,7 +109,7 @@ export function HabitForm({ habit, otherNames, error, onSave, onClose }: Props) 
 
       {habit && (
         <Text style={[styles.hint, { color: colors.muted }]}>
-          Changes this week and later. Old weeks stay the same.
+          New days count from today. Days that are over stay the same.
         </Text>
       )}
     </FormSheet>

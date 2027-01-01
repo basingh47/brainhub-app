@@ -1,3 +1,4 @@
+import { SymbolView } from 'expo-symbols';
 import { useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -7,33 +8,62 @@ import { layout } from '@/constants/layout';
 import { showDays } from '@/features/habits/days';
 import type { Habit } from '@/features/habits/habits-api';
 
-type Props = { habit: Habit; onEdit: () => void; onDelete: () => void };
+type Props = {
+  habit: Habit;
+  onEdit: () => void;
+  onMoveUp?: () => void; // not there = already at the top
+  onMoveDown?: () => void;
+  onDelete: () => void;
+};
 
-// One habit on Manage habits: tap to edit, swipe left to delete.
-export function HabitRow({ habit, onEdit, onDelete }: Props) {
+// One habit on Manage habits: tap to edit, arrows to move, swipe left to delete.
+export function HabitRow({ habit, onEdit, onMoveUp, onMoveDown, onDelete }: Props) {
   const colors = useBrandColors();
   const swipedRef = useRef(false);
 
+  const arrow = (icon: 'up' | 'down', onMove?: () => void) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Move ${icon}: ${habit.name}`}
+      accessibilityState={{ disabled: !onMove }}
+      disabled={!onMove}
+      onPress={() => {
+        if (!swipedRef.current) onMove?.();
+      }}
+      style={[styles.arrow, { backgroundColor: colors.background }, !onMove && styles.disabled]}>
+      <SymbolView
+        name={
+          icon === 'up'
+            ? { ios: 'arrow.up', android: 'arrow_upward', web: 'arrow_upward' }
+            : { ios: 'arrow.down', android: 'arrow_downward', web: 'arrow_downward' }
+        }
+        size={18}
+        tintColor={colors.text}
+      />
+    </Pressable>
+  );
+
   return (
     <SwipeToDelete name={habit.name} onDelete={onDelete} swipedRef={swipedRef}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Edit ${habit.name}, ${showDays(habit.days)}`}
-        // Screen readers cannot swipe the row, so they get delete as an action
-        accessibilityActions={[{ name: 'delete', label: 'Delete' }]}
-        onAccessibilityAction={(event) => {
-          if (event.nativeEvent.actionName === 'delete') onDelete();
-        }}
-        onPress={() => {
-          if (!swipedRef.current) onEdit();
-        }}
-        style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <View style={styles.text}>
+      <View style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${habit.name}, ${showDays(habit.days)}`}
+          // Screen readers cannot swipe the row, so they get delete as an action
+          accessibilityActions={[{ name: 'delete', label: 'Delete' }]}
+          onAccessibilityAction={(event) => {
+            if (event.nativeEvent.actionName === 'delete') onDelete();
+          }}
+          onPress={() => {
+            if (!swipedRef.current) onEdit();
+          }}
+          style={styles.text}>
           <Text style={[styles.name, { color: colors.text }]}>{habit.name}</Text>
           <Text style={[styles.days, { color: colors.muted }]}>{showDays(habit.days)}</Text>
-        </View>
-        <Text style={[styles.arrow, { color: colors.muted }]}>›</Text>
-      </Pressable>
+        </Pressable>
+        {arrow('up', onMoveUp)}
+        {arrow('down', onMoveDown)}
+      </View>
     </SwipeToDelete>
   );
 }
@@ -42,16 +72,19 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 8,
     minHeight: 64,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingRight: 10,
     borderWidth: 1,
     borderRadius: 16,
   },
   text: {
     flex: 1,
+    alignSelf: 'stretch', // the whole height can be tapped
+    justifyContent: 'center',
     gap: 2,
+    paddingLeft: 16,
+    paddingVertical: 10,
   },
   name: {
     fontSize: layout.itemText,
@@ -61,6 +94,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   arrow: {
-    fontSize: 18,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+  },
+  disabled: {
+    opacity: 0.35,
   },
 });

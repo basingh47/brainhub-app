@@ -46,7 +46,7 @@ export function WeekTable({ sheet, onToggle }: Props) {
                 key={box.date}
                 habitName={habit.name}
                 box={box}
-                isLocked={!sheet.is_current}
+                isPast={box.date < sheet.today}
                 onToggle={() => onToggle(habit.id, box)}
               />
             ))}

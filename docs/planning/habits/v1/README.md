@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Status | In progress: in the app since v0.2.0, improvements left. How it works now: [features/habits.md](../../../features/habits.md). What is done and what is next: [TODO.md](../TODO.md) |
+| Status | In progress: in the app since v0.2.0, improvements built, not released yet. How it works now: [features/habits.md](../../../features/habits.md). What is done and what is next: [TODO.md](../TODO.md) |
 | What and why | [PRD in the BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) |
 | How it is built | [Technical plan in the hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md): logic and API |
-| Last updated | 2026-12-31 |
+| Last updated | 2027-01-01 |
 
-What to build in **this repo**. The rules live in the hub; the website has its own design in `brainhub-web/docs/planning/habits/`. These are drawings in the app's style with sample data, for Thursday 31 December 2026.
+What to build in **this repo**. The rules live in the hub; the website has its own design in `brainhub-web/docs/planning/habits/`. These are drawings in the app's style with sample data, for Thursday 31 December 2026. They are from before the improvements (✗, locked days, own order): see the pictures in the feature doc for those.
 
 ## 1. Habits tab: the sheet
 
@@ -25,13 +25,14 @@ What to build in **this repo**. The rules live in the hub; the website has its o
 
 | Box | Meaning | Tap |
 |---|---|---|
-| ✓ green | done | removes the tick |
-| green border | today, not done yet | ticks it |
-| ✗ red | planned, but missed | ticks it |
+| ✓ green | done | makes it ✗ |
+| green border | today, no answer yet | makes it ✓ |
+| ✗ red | not done | today: empty again. Yesterday: makes it ✓ |
+| paler ✓ or ✗ | older than yesterday | nothing |
 | dashed border | future day | nothing |
 | – | not planned | nothing |
 
-An old week is only to look at. Pull down to refresh.
+An old week is only to look at; on Monday, last Sunday can still be changed. Pull down to refresh.
 
 | All done today | No habits yet | No internet |
 |---|---|---|
@@ -43,7 +44,7 @@ An old week is only to look at. Pull down to refresh.
 |---|---|---|
 | ![Manage habits](ui-images/manage.png) | ![Delete button after a swipe](ui-images/delete.png) | ![Undo bar](ui-images/undo.png) |
 
-Same as Tasks and Day count: tap to edit, swipe left to delete, then UNDO for 5 seconds. So the app does not ask first, like the website does.
+Same as Tasks and Day count: tap to edit, swipe left to delete, then UNDO for 5 seconds. ↑ and ↓ change the order. So the app does not ask first, like the website does.
 
 | New | Edit | No day | Same name |
 |---|---|---|---|
@@ -55,4 +56,4 @@ A sheet from the bottom. Save is off until there is a name and at least one day.
 
 ![Today tab with the habits card](ui-images/today.png)
 
-Today's habits. Tap a box to tick, like the tasks card. "See all" opens the Habits tab.
+Today's habits. Tap one to change it: empty → ✓ → ✗ → empty. "See all" opens the Habits tab.

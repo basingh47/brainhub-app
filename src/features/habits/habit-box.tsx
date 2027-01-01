@@ -5,12 +5,12 @@ import { useBrandColors } from '@/constants/brand';
 import type { Box } from '@/features/habits/habits-api';
 import { toDate } from '@/lib/dates';
 
-const STATE_NAMES = { done: 'done', open: 'not done yet', missed: 'missed', future: 'still to come', off: 'not planned' };
+const STATE_NAMES = { done: 'done', open: 'not done yet', missed: 'not done', future: 'still to come', off: 'not planned' };
 
-type Props = { habitName: string; box: Box; isLocked: boolean; onToggle: () => void };
+type Props = { habitName: string; box: Box; isPast: boolean; onToggle: () => void };
 
-// One day of one habit. Only done, open and missed can be tapped, and only in this week.
-export function HabitBox({ habitName, box, isLocked, onToggle }: Props) {
+// One day of one habit. Laravel decides which boxes can be tapped: today and yesterday.
+export function HabitBox({ habitName, box, isPast, onToggle }: Props) {
   const colors = useBrandColors();
   const { state } = box;
 
@@ -26,7 +26,7 @@ export function HabitBox({ habitName, box, isLocked, onToggle }: Props) {
   } as const;
 
   const content = (
-    <View style={[styles.box, look[state], isLocked && styles.locked]}>
+    <View style={[styles.box, look[state], isPast && !box.can_change && styles.locked]}>
       {state === 'done' && (
         <SymbolView
           name={{ ios: 'checkmark', android: 'check', web: 'check' }}
@@ -41,7 +41,7 @@ export function HabitBox({ habitName, box, isLocked, onToggle }: Props) {
     </View>
   );
 
-  if (isLocked || state === 'future' || state === 'off') {
+  if (!box.can_change) {
     return (
       <View accessible accessibilityLabel={label} style={styles.cell}>
         {content}
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 12,
   },
-  // An old week is only to look at
+  // A day that is over
   locked: {
     opacity: 0.65,
   },
