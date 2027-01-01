@@ -4,6 +4,18 @@
 
 Phone app for BrainHub, a personal app for tasks, habits, day counts and finance. Expo (React Native, TypeScript). All data comes from the Laravel API in the separate `brainhub-web` repo; there is no other backend.
 
+## The three repos
+
+| Repo | Folder | What it holds |
+|---|---|---|
+| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), full feature plans (`../docs/planning/`) |
+| Web | `../brainhub-web/` | website, API and database (Laravel) |
+| App | `./` (this repo) | phone app. `docs/planning/` here only has the app design |
+
+- **Order of a feature:** hub plan → web → app → hub roadmap. Web goes live before the app release that needs it.
+- **Before using an endpoint**, check it in `../brainhub-web/docs/features/` and `../docs/api/`.
+- **Before changing files in another repo**, read its `CLAUDE.md`. Suggest separate commits for each repo.
+
 ## Working with the user
 
 - The user is learning. Explain one small step at a time (what and why) in simple English, and let them write the code. Make code changes yourself only when they ask for it.
@@ -28,7 +40,7 @@ Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and 
 
 - Small fixes on `develop`; bigger work on a branch (`feat/<name>`, `refactor/<name>`) created from `develop` and merged back with a PR. `main` only receives PRs from `develop`. Never commit to `main`.
 - Commits and PR titles: Conventional Commits, `<type>(<optional scope>): <subject>`: imperative, lowercase, no trailing period, at most 72 characters.
-- PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash.
+- PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash. Use the `pull-request` skill in `.claude/skills/` for every PR text.
 - Releases: every `develop` → `main` PR that changes the app needs a version, a `CHANGELOG.md` entry, a tag and a GitHub release. Steps: `docs/workflow/releases.md`. Before you give the text for a PR to `main`, check that `CHANGELOG.md` on `origin/develop` has the new version.
 - Details: `docs/workflow/git-hooks.md` (hooks, commits, PRs) and `docs/workflow/ci.md`.
 

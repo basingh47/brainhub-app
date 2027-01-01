@@ -7,6 +7,7 @@
 | Event | Why |
 |---|---|
 | Push to `develop` | See problems right after pushing |
+| Pull request into `develop` | See problems in a feature branch before the merge |
 | Pull request into `main` | The check branch protection waits for before a merge |
 
 A newer push to the same branch cancels the older run.
