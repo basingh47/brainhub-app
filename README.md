@@ -32,16 +32,16 @@ Scan the QR code with **Expo Go**. New computer? Follow [the full setup](https:/
 | Folder | Holds |
 |---|---|
 | `src/app/` | Screens; every file is a screen |
-| `src/features/` | One folder per feature: login, tasks, day count |
+| `src/features/` | One folder per feature: login, tasks, habits, day count |
 | `src/components/`, `src/hooks/` | Parts and logic shared by several features |
 | `src/lib/` | API calls |
 | `src/constants/` | Colours and sizes |
 
 ## Docs
 
-- [How the features work](docs/features/README.md)
+- [How it works: folders and every feature](docs/how-it-works/README.md)
 - [Start the project](docs/setup/development/start-project.md)
 - [Troubleshooting: QR code and tunnel](docs/setup/development/troubleshooting.md)
 - [Build an APK (Android)](docs/setup/build/build-apk.md)
 - [Git, hooks, CI and releases](docs/workflow/README.md)
-- [Designs](docs/planning/README.md)
+- [Plans for the next versions](docs/planning/README.md)

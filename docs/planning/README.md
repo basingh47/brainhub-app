@@ -1,30 +1,39 @@
 # Planning
 
-Designs for the app, made **before** building. How a built feature works now: [features/](../features/README.md). The full plans live in the [BrainHub hub](https://github.com/basingh47/brainhub/tree/main/docs/planning).
+Plans for the app that are not finished yet. What works today is in [how-it-works/](../how-it-works/README.md), and what each release brought is in [CHANGELOG.md](../../CHANGELOG.md).
+
+**The website and the API are built first**, so the full plan (why, rules, database, API) is in [`brainhub-web`](https://github.com/basingh47/brainhub-web/blob/main/docs/planning/README.md). Here is only what the app needs: screens and tasks.
 
 ## Folders
 
-Every feature has a folder, with one folder inside for each version of its design. `brainhub-web` works the same way:
+Every feature has a folder with two folders inside, the same as in `brainhub-web`:
 
 ```
 planning/habits/
-├── TODO.md           in progress, to do and completed, for all versions
-├── v1/
-│   ├── README.md     the design
-│   └── ui-images/    pictures of the screens
-└── v2/               the next big change, made when you plan it
+├── next-version/     what we build next
+│   ├── README.md     the design for the app, with a link to the full plan
+│   ├── TODO.md       the tasks for the app
+│   └── new-ui/       pictures of the screens we will build
+└── later/
+    └── README.md     ideas, not decided yet
 ```
 
-- `v1`, `v2` count the versions of **one feature**, with the same number as in the hub. `v0.2.0` is a release of the **whole app** ([CHANGELOG.md](../../CHANGELOG.md)).
-- Update `TODO.md` in the same PR as the code: move a finished item to "Completed", with its release.
-- Keep an old version as it is. A new design goes in a new folder.
+- Pictures of the UI **now** are in `how-it-works/<feature-name>/images/`, never here.
+- `later/` has only `.md` files with ideas: no pictures and no `TODO.md`. Those are made when the idea is chosen.
+- Tick tasks in `TODO.md` in the same PR as the code.
+- **No version number in the folder name.** The number is chosen at the release. The table below has the order, one feature for each release.
+- **After the release:** update the docs in `how-it-works/`, then delete `next-version/`. Git keeps the old plan.
 
-## Designs
+Start from [`_template.md`](_template.md).
 
-| Design | Release | Status | Doc | To do |
-|---|---|---|---|---|
-| Authentication v1 | v0.1.0 | Done | [authentication/v1/](authentication/v1/README.md) | [TODO.md](authentication/TODO.md) |
-| Daily tasks v1 | v0.1.0 | Done | [daily-tasks/v1/](daily-tasks/v1/README.md) | [TODO.md](daily-tasks/TODO.md) |
-| Day count v1 | v0.1.0 | Done | [day-count/v1/](day-count/v1/README.md) | [TODO.md](day-count/TODO.md) |
-| Day count v2 | – | Draft | [day-count/v2/](day-count/v2/README.md) | [TODO.md](day-count/TODO.md) |
-| Habits v1 | v0.2.0, improvements v0.3.0 | Done | [habits/v1/](habits/v1/README.md) | [TODO.md](habits/TODO.md) |
+## Plans
+
+| Order | Next version | Status | Design | To do | Later |
+|---|---|---|---|---|---|
+| 1 | Daily tasks: today first, own order, reminder | Draft | [design](daily-tasks/next-version/README.md) | [TODO.md](daily-tasks/next-version/TODO.md) | [ideas](daily-tasks/later/README.md) |
+| 2 | Today: order, reminder and completed tasks on the card | Draft | [design](today/next-version/README.md) | [TODO.md](today/next-version/TODO.md) | [ideas](today/later/README.md) |
+| 3 | Habits: reminder | Draft | [design](habits/next-version/README.md) | [TODO.md](habits/next-version/TODO.md) | [ideas](habits/later/README.md) |
+| 4 | Day count: preview, colour, pin, reminder | Draft | [design](day-count/next-version/README.md) | [TODO.md](day-count/next-version/TODO.md) | [ideas](day-count/later/README.md) |
+| 5 | Authentication: app logins end after 90 days | Draft | [design](authentication/next-version/README.md) | [TODO.md](authentication/next-version/TODO.md) | [ideas](authentication/later/README.md) |
+
+Status values: `Draft` → `Approved` → `In progress` → `Done` (or `Dropped`).

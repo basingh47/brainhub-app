@@ -78,11 +78,11 @@ Import with `@/`, not `../../`: `import { api } from '@/lib/api';`
 
 ## Adding a feature
 
-1. Design in `docs/planning/<feature>/v1/`
+1. Design in `docs/planning/<feature>/next-version/`
 2. Laravel endpoint, and its row in the hub's `docs/api/README.md`
 3. `src/features/<name>/`: API file, then the hook, then components
 4. The screen in `src/app/`
-5. Tests, and a doc in `docs/features/`
+5. Tests, and a folder in `docs/how-it-works/` (copy `_template/`)
 
 ## Who checks what
 

@@ -28,7 +28,7 @@ Say "not done" yourself, and put your habits in your own order.
 
 - Needs `brainhub-web` v0.5.0 or newer on the live site. With an older website, no habit box can be tapped
 - No new packages or environment variables
-- How it works: [docs/features/habits.md](docs/features/habits.md)
+- How it works: [habits](docs/how-it-works/habits/README.md)
 
 ## v0.2.0: habits (2026-12-31)
 
@@ -60,7 +60,7 @@ Tick your habits on your phone. Tasks, habits and day count now all work in the 
 
 - Needs `brainhub-web` v0.4.0 or newer on the live site, for `/api/habits`
 - No new packages or environment variables
-- How it works: [docs/features/habits.md](docs/features/habits.md)
+- How it works: [habits](docs/how-it-works/habits/README.md)
 
 ## v0.1.0: first app release (2026-12-30)
 
@@ -93,4 +93,4 @@ BrainHub on your phone: your tasks, your dates and a dashboard, with the same da
 - Needs `brainhub-web` v0.3.0 or newer on the live site, for `/api/day-counts` and editing a task title
 - Environment variable for the build: `EXPO_PUBLIC_API_URL`
 - Built with Expo SDK 58 and React Native 0.88
-- How it works: [docs/features/](docs/features/README.md)
+- How it works: [how it works](docs/how-it-works/README.md)

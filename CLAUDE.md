@@ -24,12 +24,12 @@ This comes before every other rule about how to work. BrainHub is a personal pro
 
 | Repo | Folder | What it holds |
 |---|---|---|
-| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), full feature plans (`../docs/planning/`) |
-| Web | `../brainhub-web/` | website, API and database (Laravel) |
-| App | `./` (this repo) | phone app. `docs/planning/` here only has the app design |
+| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), versions of each feature (`../docs/planning/`) |
+| Web | `../brainhub-web/` | website, API and database (Laravel). The full plan of a next version is in its `docs/planning/` |
+| App | `./` (this repo) | phone app. `docs/planning/` here only has the app part of a plan |
 
-- **Order of a feature:** hub plan → web → app → hub roadmap. Web goes live before the app release that needs it.
-- **Before using an endpoint**, check it in `../brainhub-web/docs/features/` and `../docs/api/`.
+- **Order of a feature:** plan in `brainhub-web` → web → app → hub roadmap. Web goes live before the app release that needs it.
+- **Before using an endpoint**, check it in `../brainhub-web/docs/how-it-works/` and `../docs/api/`.
 - **Before changing files in another repo**, read its `CLAUDE.md`. Suggest separate commits for each repo.
 
 ## Working with the user
@@ -62,8 +62,10 @@ Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and 
 ## Docs
 
 - Start at `docs/README.md`. Update the matching doc in the same PR as the code, and add new docs to the `README.md` index of their folder.
-- **Design of a feature:** `docs/planning/<feature-name>/v1/README.md` (`v2` for the next big change), pictures in `ui-images/` next to it. When work starts or is finished, update `docs/planning/<feature-name>/TODO.md`.
-- **Feature docs** (`docs/features/`) show only how the app works **now**. Check the code first, replace old information, and take new pictures when a screen changed. Future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
+- **Before answering a question about a feature or changing it**, read its folder in `docs/how-it-works/`. Its `README.md` explains the project folders and the shared code.
+- **When asked to plan a feature**, make `docs/planning/<feature-name>/next-version/` with `README.md` (from `docs/planning/_template.md`), `TODO.md` and `new-ui/` for pictures. No version number in the folder name: the order is in `docs/planning/README.md`. Ideas that are not decided go in `<feature-name>/later/README.md`: only `.md` files there.
+- **When a feature is added or changed**, update the files in `docs/how-it-works/<feature-name>/` in the same PR. Only how the app works **now**: check the code first, replace old information, and take new pictures when a screen changed. Future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
+- **After the release**, delete `next-version/` of that feature.
 - **Before every release**, check the feature doc of every feature changed since the last tag against the code, before writing the `CHANGELOG.md` entry.
 - Docs about both web and app belong in the hub repo (the parent folder `BrainHub/docs/`), including the API list and the roadmap.
 

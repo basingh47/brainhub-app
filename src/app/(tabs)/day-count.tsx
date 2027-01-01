@@ -11,7 +11,7 @@ import { DayCountCard } from '@/features/day-count/day-count-card';
 import { DayCountForm } from '@/features/day-count/day-count-form';
 import { useDayCounts } from '@/features/day-count/use-day-counts';
 
-// Design: docs/planning/day-count/v1/README.md
+// How it works: docs/how-it-works/day-count/README.md
 export default function DayCountScreen() {
   const colors = useBrandColors();
   const { groups, error, canUndo, load, saveDate, deleteDate, undoDelete } = useDayCounts();

@@ -20,7 +20,7 @@ description: Write the title and description of a pull request for the BrainHub 
 Say what is missing, and fix it with the user before giving the PR text.
 
 - [ ] Everything is committed and pushed: `git status`, `git log origin/<branch>..<branch>`
-- [ ] `docs/features/` shows how each changed feature works now, and the `TODO.md` of the feature is up to date
+- [ ] `docs/how-it-works/` shows how each changed feature works now, and the `TODO.md` of the feature is up to date
 - [ ] `npx tsc --noEmit` and `npx expo lint` pass
 - [ ] Only for `main`: the new version is at the top of `CHANGELOG.md` and in `app.json`, `package.json` and `package-lock.json`, all on `origin/develop`
 - [ ] Only for `main`: if the app needs a new or changed API, that `brainhub-web` version is live. Ask the user, git cannot show it
@@ -77,7 +77,7 @@ Tick habits on the phone, with the same data as on the website.
 - **Habits:** a sheet for this week with a box for every day, and older weeks to look at
 - **Manage habits:** add, edit and delete, with UNDO after a swipe
 - **Today:** a card with today's habits
-- **Docs:** `docs/features/habits.md` with screenshots
+- **Docs:** `docs/how-it-works/habits/` with screenshots
 
 ## Before building
 - [ ] `brainhub-web` v0.4.0 or newer is live
