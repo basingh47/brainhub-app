@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In the app since v0.1.0 |
-| Plan | [design](../planning/authentication/README.md); full plan in the [BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/authentication/v1/plan.md) |
+| Plan | [design](../planning/authentication/v1/README.md); full plan in the [BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/authentication/v1/plan.md) |
 | Last updated | 2026-12-30 |
 
 ## What it does

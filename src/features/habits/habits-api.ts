@@ -3,9 +3,13 @@ import { api } from '@/lib/api';
 export type HabitInput = { name: string; days: number[] }; // days: 1 = Monday to 7 = Sunday
 export type Habit = HabitInput & { id: number };
 
-// open = today and not done yet, off = not planned
+// open = today and no answer yet, missed = not done (also a ✗ set by the user), off = not planned
 export type BoxState = 'done' | 'open' | 'missed' | 'future' | 'off';
-export type Box = { date: string; state: BoxState }; // date: 2026-12-28
+export type Box = {
+  date: string; // 2026-12-28
+  state: BoxState;
+  can_change: boolean; // Laravel only allows today and yesterday
+};
 
 export type SheetHabit = {
   id: number;
@@ -50,10 +54,17 @@ export async function deleteHabit(id: number, token?: string) {
   await api(`/habits/${id}`, { method: 'DELETE', token });
 }
 
-export async function tickHabit(id: number, date: string, token?: string) {
-  await api(`/habits/${id}/ticks/${date}`, { method: 'PUT', token });
+// ids: all my active habits in the new order
+export async function saveHabitOrder(ids: number[], token?: string) {
+  await api('/habits/order', { method: 'PUT', body: { ids }, token });
 }
 
-export async function untickHabit(id: number, date: string, token?: string) {
+// isDone: true = ✓, false = ✗
+export async function tickHabit(id: number, date: string, isDone: boolean, token?: string) {
+  await api(`/habits/${id}/ticks/${date}`, { method: 'PUT', body: { is_done: isDone }, token });
+}
+
+// Makes the day empty again
+export async function clearTick(id: number, date: string, token?: string) {
   await api(`/habits/${id}/ticks/${date}`, { method: 'DELETE', token });
 }

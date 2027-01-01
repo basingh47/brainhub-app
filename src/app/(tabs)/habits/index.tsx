@@ -9,7 +9,7 @@ import { useHabitSheet } from '@/features/habits/use-habit-sheet';
 import { WeekBar } from '@/features/habits/week-bar';
 import { WeekTable } from '@/features/habits/week-table';
 
-// The sheet: only for ticking and looking. Design: docs/planning/habits/README.md
+// The sheet: only for ticking and looking. Design: docs/planning/habits/v1/README.md
 export default function HabitsScreen() {
   const colors = useBrandColors();
   const { sheet, error, isChangingWeek, load, goToWeek, toggle } = useHabitSheet();
@@ -17,6 +17,8 @@ export default function HabitsScreen() {
 
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
   const isEmpty = sheet?.habits.length === 0;
+  // On Monday, the Sunday of last week can still be changed
+  const canChange = sheet?.habits.some((habit) => habit.boxes.some((box) => box.can_change));
 
   async function handleRefresh() {
     setIsRefreshing(true);
@@ -67,7 +69,9 @@ export default function HabitsScreen() {
         )}
 
         {sheet && !sheet.is_current && (
-          <Text style={[styles.small, { color: colors.muted }]}>🔒 This week is over. You can only look at it.</Text>
+          <Text style={[styles.small, { color: colors.muted }]}>
+            🔒 This week is over. {canChange ? 'Only Sunday can still be changed, until tonight.' : 'You can only look at it.'}
+          </Text>
         )}
         {sheet?.all_done_today && (
           <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>
@@ -80,7 +84,9 @@ export default function HabitsScreen() {
         )}
 
         {sheet?.is_current && !isEmpty && (
-          <Text style={[styles.small, { color: colors.muted }]}>✓ done   ✗ missed   – not planned</Text>
+          <Text style={[styles.small, { color: colors.muted }]}>
+            ✓ done   ✗ not done   – not planned{'\n'}Tap today or yesterday to change it. Older days are locked.
+          </Text>
         )}
 
         {sheet && isEmpty && !sheet.is_current && (

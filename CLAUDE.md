@@ -4,9 +4,36 @@
 
 Phone app for BrainHub, a personal app for tasks, habits, day counts and finance. Expo (React Native, TypeScript). All data comes from the Laravel API in the separate `brainhub-web` repo; there is no other backend.
 
+## Golden rule: help the user learn
+
+This comes before every other rule about how to work. BrainHub is a personal project **and** a learning project: the user wants to understand it, grow as a developer and do well in interviews. Finished code that the user does not understand is not a good result.
+
+- **The user writes the code.** Explain one small step (what and why), let them write it, then review it. Write the code yourself only when they clearly ask for it ("build it", "fix it", "you do it").
+- **Ask first:** before a new feature, ask how they would build it: which table, route, page or screen changes. A wrong guess is fine.
+- **Hints before answers:** when they are stuck, give a hint first, and the full answer when they ask for it or are still stuck.
+- **New concept:** name it, explain it in simple English with a small example from this project, and say where it is in the code.
+- **Other ways:** show one or two alternatives, with when each is better and why this project uses the chosen one.
+- **Interview practice:** after a feature or a new concept, ask one or two questions like in an interview ("How does it work?", "Why this way?", "What can go wrong?"). Wait for the answer, then say what was good, what was missing, and how a strong answer sounds.
+- **About the real work:** every lesson and question is about the code or plan of today, not a random topic. Name the file.
+- **Up to date:** teach the way of the versions in this project (`composer.json`, `package.json`). Check the official docs instead of relying on memory, link the page, and say when an older way is still common in jobs and interviews.
+- **Grow step by step:** start easy and make the questions harder when the answers are good: first "what", then "why", then "what if" (many users, errors, security). Come back to a topic that was difficult.
+- **When you wrote the code:** finish with the concepts to learn from it, the files to read, and one interview question.
+- **Keep it short:** one concept at a time. Skip the teaching for small things like commit messages, typos and doc changes, or when the user says they are in a hurry.
+
+## The three repos
+
+| Repo | Folder | What it holds |
+|---|---|---|
+| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), full feature plans (`../docs/planning/`) |
+| Web | `../brainhub-web/` | website, API and database (Laravel) |
+| App | `./` (this repo) | phone app. `docs/planning/` here only has the app design |
+
+- **Order of a feature:** hub plan → web → app → hub roadmap. Web goes live before the app release that needs it.
+- **Before using an endpoint**, check it in `../brainhub-web/docs/features/` and `../docs/api/`.
+- **Before changing files in another repo**, read its `CLAUDE.md`. Suggest separate commits for each repo.
+
 ## Working with the user
 
-- The user is learning. Explain one small step at a time (what and why) in simple English, and let them write the code. Make code changes yourself only when they ask for it.
 - The user commits and pushes: suggest the commands instead of running them.
 
 ## Code
@@ -28,13 +55,16 @@ Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and 
 
 - Small fixes on `develop`; bigger work on a branch (`feat/<name>`, `refactor/<name>`) created from `develop` and merged back with a PR. `main` only receives PRs from `develop`. Never commit to `main`.
 - Commits and PR titles: Conventional Commits, `<type>(<optional scope>): <subject>`: imperative, lowercase, no trailing period, at most 72 characters.
-- PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash.
+- PR description: the sections of `.github/pull_request_template.md`. Merge with **Create a merge commit**, never squash. Use the `pull-request` skill in `.claude/skills/` for every PR text.
 - Releases: every `develop` → `main` PR that changes the app needs a version, a `CHANGELOG.md` entry, a tag and a GitHub release. Steps: `docs/workflow/releases.md`. Before you give the text for a PR to `main`, check that `CHANGELOG.md` on `origin/develop` has the new version.
 - Details: `docs/workflow/git-hooks.md` (hooks, commits, PRs) and `docs/workflow/ci.md`.
 
 ## Docs
 
 - Start at `docs/README.md`. Update the matching doc in the same PR as the code, and add new docs to the `README.md` index of their folder.
+- **Design of a feature:** `docs/planning/<feature-name>/v1/README.md` (`v2` for the next big change), pictures in `ui-images/` next to it. When work starts or is finished, update `docs/planning/<feature-name>/TODO.md`.
+- **Feature docs** (`docs/features/`) show only how the app works **now**. Check the code first, replace old information, and take new pictures when a screen changed. Future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
+- **Before every release**, check the feature doc of every feature changed since the last tag against the code, before writing the `CHANGELOG.md` entry.
 - Docs about both web and app belong in the hub repo (the parent folder `BrainHub/docs/`), including the API list and the roadmap.
 
 ## Never

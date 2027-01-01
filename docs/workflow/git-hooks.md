@@ -63,7 +63,7 @@ Messages Git writes itself (`Merge ...`, `Revert "..."`) are allowed.
 - Small fixes: work on `develop`. Bigger features: a `feat/<name>` branch, created from `develop` and merged back with a PR.
 - `main` only gets changes through a PR from `develop`. Never commit to `main`.
 - PR title: same format as a commit subject.
-- PR description: sections from `.github/pull_request_template.md` (Summary, Changes, Before building, How to test, Checklist). GitHub fills it in when you open a PR.
+- PR description: sections from `.github/pull_request_template.md` (Summary, Changes, Before building, How to test, Checklist). GitHub fills it in when you open a PR. Rules, checks and an example: [`.claude/skills/pull-request/SKILL.md`](../../.claude/skills/pull-request/SKILL.md).
 - Merge with **Create a merge commit**, never squash.
 - After merging a PR into `main`, bring GitHub's merge commit back to `develop`: `git switch develop && git merge main && git push`.
 

@@ -2,14 +2,14 @@ import { useCallback, useRef, useState } from 'react';
 
 import { useSession } from '@/features/auth/session';
 import {
+  clearTick,
   getHabitSheet,
   tickHabit,
-  untickHabit,
   type Box,
   type BoxState,
   type HabitSheet,
 } from '@/features/habits/habits-api';
-import { waitForDelete } from '@/features/habits/use-habits';
+import { waitForSaves } from '@/features/habits/use-habits';
 import { useApiError } from '@/hooks/use-api-error';
 import { useRefreshOnOpen } from '@/hooks/use-refresh-on-open';
 import { ApiError } from '@/lib/api';
@@ -33,7 +33,7 @@ export function useHabitSheet() {
       const request = ++lastRequest.current;
       const isOutdated = () => request !== lastRequest.current;
       try {
-        await waitForDelete();
+        await waitForSaves();
         const newSheet = await getHabitSheet(newWeek, token);
         if (isOutdated()) return;
         week.current = newSheet.is_current ? null : newSheet.starts_on;
@@ -67,13 +67,12 @@ export function useHabitSheet() {
     lastRequest.current++; // an answer that is on its way does not know this tick yet
     setError('');
 
-    const isDone = box.state === 'done';
-    const newState = isDone ? (box.date === sheet.today ? 'open' : 'missed') : 'done';
+    const newState = nextState(box, sheet.today);
     setSheet((current) => current && withBox(current, habitId, box.date, newState));
 
     let failure: unknown = null;
     try {
-      await (isDone ? untickHabit : tickHabit)(habitId, box.date, token);
+      await saveState(habitId, box.date, newState, token);
     } catch (e) {
       failure = e;
       setSheet((current) => current && withBox(current, habitId, box.date, box.state));
@@ -89,9 +88,27 @@ export function useHabitSheet() {
   return { sheet, error, isChangingWeek, load, goToWeek, toggle };
 }
 
+// Today: empty → ✓ → ✗ → empty. Yesterday is never empty: ✓ ↔ ✗
+function nextState(box: Box, today: string): BoxState {
+  if (box.state === 'done') return 'missed';
+  return box.state === 'missed' && box.date === today ? 'open' : 'done';
+}
+
+async function saveState(habitId: number, date: string, state: BoxState, token?: string) {
+  if (state === 'open') return clearTick(habitId, date, token);
+  try {
+    await tickHabit(habitId, date, state === 'done', token);
+  } catch (e) {
+    // After an edit, a ✓ can be on a day that is not planned any more. Laravel allows no ✗ there, only empty
+    if (state !== 'missed' || !(e instanceof ApiError) || e.status !== 422) throw e;
+    await clearTick(habitId, date, token);
+  }
+}
+
 // The same sheet with one box changed, and the "done" numbers with it
 function withBox(sheet: HabitSheet, habitId: number, date: string, state: BoxState): HabitSheet {
-  const change = state === 'done' ? 1 : -1;
+  const oldState = sheet.habits.find((habit) => habit.id === habitId)?.boxes.find((box) => box.date === date)?.state;
+  const change = Number(state === 'done') - Number(oldState === 'done');
   return {
     ...sheet,
     done: sheet.done + change,
@@ -100,7 +117,7 @@ function withBox(sheet: HabitSheet, habitId: number, date: string, state: BoxSta
         ? {
             ...habit,
             done: habit.done + change,
-            boxes: habit.boxes.map((box) => (box.date === date ? { date, state } : box)),
+            boxes: habit.boxes.map((box) => (box.date === date ? { ...box, state } : box)),
           }
         : habit,
     ),

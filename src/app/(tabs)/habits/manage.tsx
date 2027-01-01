@@ -12,11 +12,11 @@ import { HabitRow } from '@/features/habits/habit-row';
 import type { Habit } from '@/features/habits/habits-api';
 import { useHabits } from '@/features/habits/use-habits';
 
-// Add, edit and delete habits. "?add=1" opens the form at once.
+// Add, edit, delete and order habits. "?add=1" opens the form at once.
 export default function ManageHabitsScreen() {
   const colors = useBrandColors();
   const { add } = useLocalSearchParams<{ add?: string }>();
-  const { habits, error, canUndo, load, saveHabit, deleteHabit, undoDelete } = useHabits();
+  const { habits, error, canUndo, load, saveHabit, moveHabit, deleteHabit, undoDelete } = useHabits();
   const [form, setForm] = useState<{ habit: Habit | null } | null>(add ? { habit: null } : null); // null = closed
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -49,18 +49,20 @@ export default function ManageHabitsScreen() {
             </Pressable>
           </View>
 
-          {habits?.map((habit) => (
+          {habits?.map((habit, index) => (
             <HabitRow
               key={habit.id}
               habit={habit}
               onEdit={() => setForm({ habit })}
+              onMoveUp={index > 0 ? () => moveHabit(habit, -1) : undefined}
+              onMoveDown={index < habits.length - 1 ? () => moveHabit(habit, 1) : undefined}
               onDelete={() => deleteHabit(habit)}
             />
           ))}
 
           {habits && (
             <Text style={[styles.hint, { color: colors.muted }]}>
-              {habits.length > 0 ? 'Tap to edit. Swipe left to delete.' : 'No habits yet. Tap + to add one.'}
+              {habits.length > 0 ? 'Tap to edit. Swipe left to delete. Use the arrows to change the order.' : 'No habits yet. Tap + to add one.'}
             </Text>
           )}
 

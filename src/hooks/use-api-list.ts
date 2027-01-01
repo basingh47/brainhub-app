@@ -43,7 +43,7 @@ export function useApiList<Item extends { id: number }>(
   const change = (update: (list: Item[]) => Item[]) => setItems((list) => list && update(list));
 
   // Sends a change to the API, then puts the answer in the list. Returns true when it was saved.
-  async function save(send: (token?: string) => Promise<Item>, update: (list: Item[], saved: Item) => Item[]) {
+  async function save<Saved>(send: (token?: string) => Promise<Saved>, update: (list: Item[], saved: Saved) => Item[]) {
     setError('');
     try {
       const saved = await send(token);

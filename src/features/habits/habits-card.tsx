@@ -14,16 +14,16 @@ type Props = {
   onRetry: () => void;
 };
 
-// "Today's habits" on the Today tab: the habits planned today. Tap one to tick it.
+// "Today's habits" on the Today tab: the habits planned today. Tap one to change it: empty → ✓ → ✗ → empty.
 export function HabitsCard({ sheet, error, onToggle, onRetry }: Props) {
   const colors = useBrandColors();
 
   const habits = (sheet?.habits ?? []).flatMap((habit) => {
     const box = habit.boxes.find((other) => other.date === sheet?.today);
-    return box && (box.state === 'done' || box.state === 'open') ? [{ id: habit.id, name: habit.name, box }] : [];
+    return box && ['done', 'open', 'missed'].includes(box.state) ? [{ id: habit.id, name: habit.name, box }] : [];
   });
   const doneCount = habits.filter((habit) => habit.box.state === 'done').length;
-  const leftCount = habits.length - doneCount;
+  const leftCount = habits.filter((habit) => habit.box.state === 'open').length; // a ✗ is an answer too
 
   return (
     <DashboardCard
@@ -45,17 +45,18 @@ export function HabitsCard({ sheet, error, onToggle, onRetry }: Props) {
           <View style={styles.progress}>
             <ProgressBar done={doneCount} total={habits.length} color={colors.habits} />
           </View>
-          {leftCount === 0 && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
+          {doneCount === habits.length && <Text style={[styles.allDone, { color: colors.text }]}>All done for today 🎉</Text>}
         </>
       )}
 
       {habits.map(({ id, name, box }) => {
         const isDone = box.state === 'done';
+        const isMissed = box.state === 'missed';
         return (
           <Pressable
             key={id}
             accessibilityRole="checkbox"
-            accessibilityLabel={name}
+            accessibilityLabel={isMissed ? `${name}, not done` : name}
             accessibilityState={{ checked: isDone }}
             onPress={() => onToggle(id, box)}
             style={styles.row}>
@@ -64,6 +65,7 @@ export function HabitsCard({ sheet, error, onToggle, onRetry }: Props) {
                 styles.box,
                 { borderColor: isDone ? colors.habitsStrong : colors.habits },
                 isDone && { backgroundColor: colors.habitsStrong },
+                isMissed && { borderColor: colors.missedBackground, backgroundColor: colors.missedBackground },
               ]}>
               {isDone && (
                 <SymbolView
@@ -71,6 +73,9 @@ export function HabitsCard({ sheet, error, onToggle, onRetry }: Props) {
                   size={16}
                   tintColor={colors.onHabitsStrong}
                 />
+              )}
+              {isMissed && (
+                <SymbolView name={{ ios: 'xmark', android: 'close', web: 'close' }} size={16} tintColor={colors.missed} />
               )}
             </View>
             <Text

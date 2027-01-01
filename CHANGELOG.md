@@ -2,6 +2,34 @@
 
 Newest release first. The app has its own version number, separate from the website. Versions are `0.x` while the app is still in development.
 
+## v0.3.0: better habits (2027-01-01)
+
+Say "not done" yourself, and put your habits in your own order.
+
+### New
+
+- **✗ for today:** tap a box again to change it: empty, ✓, ✗, empty. Also on the Today tab
+- **Own order:** move a habit with ↑ and ↓ on Manage habits. The website uses the same order
+
+### Changed
+
+- **Older days are locked:** only today and yesterday can be changed. On Monday, that includes last Sunday
+- **Editing a habit:** new days count from today, so a new day no longer gets a cross for the past
+- A new habit goes to the bottom of the list
+
+### Not included yet
+
+- Reminders for habits
+- Using the app without internet
+- Creating an account or resetting a forgotten password
+- iPhone version and Google Play
+
+### For developers
+
+- Needs `brainhub-web` v0.5.0 or newer on the live site. With an older website, no habit box can be tapped
+- No new packages or environment variables
+- How it works: [docs/features/habits.md](docs/features/habits.md)
+
 ## v0.2.0: habits (2026-12-31)
 
 Tick your habits on your phone. Tasks, habits and day count now all work in the app.

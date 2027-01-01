@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In the app since v0.1.0. The habits card since v0.2.0 |
-| Last updated | 2026-12-31 |
+| Last updated | 2027-01-01 |
 
 ## What it does
 
@@ -12,7 +12,7 @@ The first tab: a small part of each feature on one screen, like the dashboard on
 | Card | Shows | You can |
 |---|---|---|
 | Today's tasks | How many are left and done, and the first 3 open tasks | Tap the box to tick. Tap the title to open Tasks |
-| Today's habits | The habits planned for today | Tap the box to tick or untick |
+| Today's habits | The habits planned for today, in your own order | Tap one: empty → ✓ → ✗ → empty |
 | Coming up | The next 3 dates, nearest first, starting with today | Only read |
 
 "See all" opens the tab of that card. Pull the screen down to refresh. It also refreshes when you open the tab or the app.

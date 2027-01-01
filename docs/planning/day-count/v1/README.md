@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Built: in the app since v0.1.0. How it works now: [features/day-count.md](../../features/day-count.md) |
+| Status | Built: in the app since v0.1.0. How it works now: [features/day-count.md](../../../features/day-count.md). What is done and what is next: [TODO.md](../TODO.md) |
 | Design and decisions | [BrainHub hub: day count v1 design](https://github.com/basingh47/brainhub/blob/main/docs/planning/day-count/v1/design.md) |
 
 > **Name changed on 2026-12-29:** this feature was called "Countdown". It is now **Day count**, because it counts days left and days since. The images still show the old name.
@@ -11,7 +11,7 @@ This folder holds the **design** for this repo. The decisions live in the hub; t
 
 ## App design
 
-![App design](design-app.png)
+![App design](ui-images/design-app.png)
 
 - **Day count tab** in the bottom tab bar.
 - List with a "Today 🎉" card on top; each card shows the days left in a big number.
@@ -22,7 +22,7 @@ This folder holds the **design** for this repo. The decisions live in the hub; t
 
 For reference, so web and app stay alike:
 
-![Other design](design-web.png)
+![Other design](ui-images/design-web.png)
 
 ## Design decisions
 
