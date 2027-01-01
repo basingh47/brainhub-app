@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In the app since v0.2.0. Needs `brainhub-web` v0.4.0 or newer |
-| Plan | [design](../planning/habits/README.md); [PRD](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) and [technical plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md) in the BrainHub hub |
+| Plan | [design](../planning/habits/v1/README.md); [PRD](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) and [technical plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md) in the BrainHub hub |
 | Last updated | 2026-12-31 |
 
 ## What it does

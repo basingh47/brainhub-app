@@ -22,7 +22,7 @@ import { layout } from '@/constants/layout';
 import type { Task } from '@/features/tasks/tasks-api';
 import { useTasks } from '@/features/tasks/use-tasks';
 
-// Design: docs/planning/daily-tasks/README.md
+// Design: docs/planning/daily-tasks/v1/README.md
 export default function TasksScreen() {
   const colors = useBrandColors();
   const { tasks, error, canUndo, load, addTask, toggleTask, editTask, deleteTask, undoDelete } = useTasks();

@@ -9,6 +9,7 @@ Copy this for every release and tick it off in order.
 **Before the PR, on `develop`**
 
 - [ ] Everything for this release is merged into `develop` and CI is green
+- [ ] The docs in [`docs/features/`](../features/README.md) of every changed feature show how it works now
 - [ ] Choose the version number (table below)
 - [ ] Set it in `app.json` and `package.json`: `npm version X.Y.Z --no-git-tag-version` changes `package.json` and `package-lock.json`; change `app.json` by hand
 - [ ] Add the new version at the top of [`CHANGELOG.md`](../../CHANGELOG.md), commit and push

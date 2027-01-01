@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Built. How it works now: [features/habits.md](../../features/habits.md) |
+| Status | Built. How it works now: [features/habits.md](../../../features/habits.md). What is done and what is next: [TODO.md](../TODO.md) |
 | What and why | [PRD in the BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) |
 | How it is built | [Technical plan in the hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md): logic and API |
 | Last updated | 2026-12-31 |
@@ -13,7 +13,7 @@ What to build in **this repo**. The rules live in the hub; the website has its o
 
 | This week | Old week | Dark |
 |---|---|---|
-| ![Sheet for this week](images/sheet.png) | ![Sheet for an old week](images/old-week.png) | ![Sheet in dark mode](images/dark.png) |
+| ![Sheet for this week](ui-images/sheet.png) | ![Sheet for an old week](ui-images/old-week.png) | ![Sheet in dark mode](ui-images/dark.png) |
 
 | Section | What it shows |
 |---|---|
@@ -35,34 +35,24 @@ An old week is only to look at. Pull down to refresh.
 
 | All done today | No habits yet | No internet |
 |---|---|---|
-| ![Everything done today](images/all-done.png) | ![Sheet without habits](images/empty.png) | ![Sheet without internet](images/no-internet.png) |
+| ![Everything done today](ui-images/all-done.png) | ![Sheet without habits](ui-images/empty.png) | ![Sheet without internet](ui-images/no-internet.png) |
 
 ## 2. Manage habits
 
 | List | Swipe left | After delete |
 |---|---|---|
-| ![Manage habits](images/manage.png) | ![Delete button after a swipe](images/delete.png) | ![Undo bar](images/undo.png) |
+| ![Manage habits](ui-images/manage.png) | ![Delete button after a swipe](ui-images/delete.png) | ![Undo bar](ui-images/undo.png) |
 
 Same as Tasks and Day count: tap to edit, swipe left to delete, then UNDO for 5 seconds. So the app does not ask first, like the website does.
 
 | New | Edit | No day | Same name |
 |---|---|---|---|
-| ![New habit](images/new.png) | ![Edit habit](images/edit.png) | ![No day chosen](images/error.png) | ![Name already used](images/same-name.png) |
+| ![New habit](ui-images/new.png) | ![Edit habit](ui-images/edit.png) | ![No day chosen](ui-images/error.png) | ![Name already used](ui-images/same-name.png) |
 
 A sheet from the bottom. Save is off until there is a name and at least one day.
 
 ## 3. Today tab: card
 
-![Today tab with the habits card](images/today.png)
+![Today tab with the habits card](ui-images/today.png)
 
 Today's habits. Tap a box to tick, like the tasks card. "See all" opens the Habits tab.
-
-## Built here
-
-- [x] `src/features/habits/`: API calls, `use-habits.ts`, sheet, form, card
-- [x] Habits tab, and a Manage habits screen
-- [x] Today tab: replace the fixed text with the card
-- [x] Use again: `SwipeToDelete`, `UndoBar`, `useUndoDelete`, `DashboardCard`
-- [x] A darker green (`#047857`) with white text for buttons and ticks in light mode: white on `#059669` is hard to read
-- [x] An edit can return a **new `id`**: use the one from the answer
-- [x] `docs/features/habits.md` with screenshots

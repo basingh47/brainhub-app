@@ -47,6 +47,9 @@ Before saying a change is done, run `npx tsc --noEmit` and `npx expo lint`, and 
 ## Docs
 
 - Start at `docs/README.md`. Update the matching doc in the same PR as the code, and add new docs to the `README.md` index of their folder.
+- **Design of a feature:** `docs/planning/<feature-name>/v1/README.md` (`v2` for the next big change), pictures in `ui-images/` next to it. When work starts or is finished, update `docs/planning/<feature-name>/TODO.md`.
+- **Feature docs** (`docs/features/`) show only how the app works **now**. Check the code first, replace old information, and take new pictures when a screen changed. Future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
+- **Before every release**, check the feature doc of every feature changed since the last tag against the code, before writing the `CHANGELOG.md` entry.
 - Docs about both web and app belong in the hub repo (the parent folder `BrainHub/docs/`), including the API list and the roadmap.
 
 ## Never

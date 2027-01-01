@@ -9,7 +9,7 @@ import { useHabitSheet } from '@/features/habits/use-habit-sheet';
 import { WeekBar } from '@/features/habits/week-bar';
 import { WeekTable } from '@/features/habits/week-table';
 
-// The sheet: only for ticking and looking. Design: docs/planning/habits/README.md
+// The sheet: only for ticking and looking. Design: docs/planning/habits/v1/README.md
 export default function HabitsScreen() {
   const colors = useBrandColors();
   const { sheet, error, isChangingWeek, load, goToWeek, toggle } = useHabitSheet();
