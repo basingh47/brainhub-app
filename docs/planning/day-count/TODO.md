@@ -8,7 +8,16 @@ Nothing.
 
 ## To do
 
+### v2: preview, colour, pin and reminder
+
+[Design](v2/README.md). Needs the website release with the new API first.
+
 - [ ] Live preview in the form ("Goa trip is in 38 days")
+- [ ] Colour: 8 colours in the form, coloured numbers on the cards
+- [ ] Pin to top, up to 3 dates
+- [ ] Try on a real phone: scheduled notifications in Expo Go, with the app closed, and after a restart
+- [ ] Reminder: every day or on a date, permission, cancel on log out
+- [ ] Feature doc and new pictures
 
 ## Completed
 
