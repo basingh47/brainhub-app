@@ -39,7 +39,6 @@ What changes on the screen when it works: [logic.md](logic.md).
 | `401` | the login screen |
 | `404` on a delete | nothing: the task was already deleted |
 | `422` | the message of Laravel, like "The title field is required." The app checks the title first, so this is rare |
-| `429` | "Too many tries. Wait a minute and try again." |
 | Everything else, also `403`, `404` on a change, and `500` | "Something went wrong. Please try again." |
 
 Where the error shows: [ui.md](ui.md#states). It goes away when a load works, or when you start the next save or delete.

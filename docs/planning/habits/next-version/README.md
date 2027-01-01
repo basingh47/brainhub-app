@@ -22,6 +22,13 @@
 - A repeating notification cannot skip one day. So the app plans single notifications for the **next 14 days**, each time it loads the habits, and after a tick or an edit.
 - Deleting a habit or logging out cancels them.
 
+## Decide first
+
+Today and the sheet load `GET /habits/sheet`, which has no reminder time. Only Manage habits loads `GET /habits`. So where does the app get the times from?
+
+- **Call `GET /habits` too when the app opens** (my choice: no change to the API), or
+- add the time and the days to the sheet.
+
 ## Risks
 
 - If I do not open the app for 14 days, the reminders stop until I open it.

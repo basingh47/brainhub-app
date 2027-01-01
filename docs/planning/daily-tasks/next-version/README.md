@@ -17,13 +17,13 @@
 |---|---|---|
 | Open tasks | one list | **Today**, and below it **From earlier days** with "From Wed, 30 Dec" |
 | A completed task | moves to "Completed today" | stays in its place, crossed out |
-| Order | newest first | my own order: drag a task by ≡ |
+| Order | newest first | my own order: drag a task by ≡, inside its section. A new task goes to the bottom of Today |
 | Reminder | none | 🔔 next to the add box, and in the edit window |
 
 ## Reminder
 
 - The **phone** reminds me every day at the chosen time until the task is done. The server only saves the time.
-- New package: `expo-notifications`. The app asks for permission when I set the first reminder.
+- New package: `expo-notifications`, so this needs a new APK. The app asks for permission when I set the first reminder.
 - Ticking, deleting or logging out cancels the reminder.
 - Habits and day count use this part too, so it goes in shared code, not in `features/tasks/`.
 

@@ -70,7 +70,6 @@ What the app does when a call fails is in [logic.md](logic.md), at each action.
 | `404` on a delete | nothing: the habit was already deleted |
 | `422` | the message of Laravel: "You already have a habit with this name.", "This day is over.", "Your habits have changed. Please try again." |
 | `422` on a ✗ | nothing, if the `DELETE` that follows works |
-| `429` | "Too many tries. Wait a minute and try again." |
 | others, like `403`, `404` or `500` | "Something went wrong. Please try again." |
 
 The error shows at the bottom of the screen, in the form, or in the Today card.

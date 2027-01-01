@@ -84,6 +84,15 @@ Import with `@/`, not `../../`: `import { api } from '@/lib/api';`
 4. The screen in `src/app/`
 5. Tests, and a folder in `docs/how-it-works/` (copy `_template/`)
 
+## Adding a field
+
+Example: a field `note` for a task. First it must be live in the API.
+
+1. The type in `src/features/tasks/tasks-api.ts`, and the function that sends it
+2. The hook, if it builds the data itself
+3. The form and the row or card that shows it
+4. `ui.md` and `api.md` in `docs/how-it-works/daily-tasks/`
+
 ## Who checks what
 
 | Rule | Checked by |

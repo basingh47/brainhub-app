@@ -19,7 +19,7 @@ Only the card "Today's tasks" changes:
 
 | | Now | Next version |
 |---|---|---|
-| A tap on the box | ticks the task, and it leaves the card | ticks it, and it stays crossed out. Tap again to untick |
+| A tap on the box | ticks the task, and it leaves the card | ticks it, and it stays crossed out when there is a free place. Tap again to untick |
 | How many | 3 open tasks | 4 tasks: open ones first, then completed ones in the free places |
 | Order | newest first | my own order, today's tasks before earlier days |
 | Extra | nothing | 🔔 the reminder time, or "From 30 Dec" |

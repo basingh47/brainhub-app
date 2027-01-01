@@ -31,7 +31,7 @@ Copy this for every release and tick it off in order.
 **Tag and release, after the APK works**
 
 - [ ] GitHub → **Releases → Create a new release**: new tag `vX.Y.Z`, target **`main`**, title `vX.Y.Z: <main change>`, one or two sentences and a link to `CHANGELOG.md`. Label it **Pre-release** while the version is `0.x`
-- [ ] Update the README and the roadmap of the BrainHub hub repo
+- [ ] In the BrainHub hub repo, update the README, the roadmap, `docs/planning/README.md` and the `README.md` of the feature there
 - [ ] Delete `planning/<feature>/next-version/` and update the table in [planning/README.md](../planning/README.md)
 
 ## Version numbers

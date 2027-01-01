@@ -12,6 +12,8 @@ The BrainHub app is an **Expo** (React Native + TypeScript) app. While developin
 
 ## First time on a computer
 
+Setting up the whole project, website included: [new computer](https://github.com/basingh47/brainhub/blob/main/docs/setup-new-computer.md). To log in you need an account on the website you connect to: run `./vendor/bin/sail artisan user:create` in `brainhub-web`.
+
 ```bash
 cd brainhub-app
 npm install          # downloads packages into node_modules

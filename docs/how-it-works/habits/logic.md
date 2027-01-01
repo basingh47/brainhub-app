@@ -93,7 +93,7 @@ If the `422` had another reason, the `DELETE` also fails, and its error shows.
 | answer 2 | empty | one load for both |
 | a new tap during that load | the new box | `lastRequest` goes up, the answer of the load is ignored, and a new load follows later |
 
-So an older sheet never puts a box back while you are tapping.
+So a sheet that was requested before your tap never puts the box back. A refresh that starts while the tick is still being saved can show the old box for a moment; the load after the tick corrects it.
 
 ## What happens when you change the week
 
@@ -135,7 +135,7 @@ Example: Walk 1, Gym 2, Read 3. You tap ↑ on Read twice, quickly.
 
 **If it fails,** the loop stops, and the list shows the last saved order with the error.
 
-**If a habit was added, edited or deleted on the website meanwhile,** Laravel answers `422`. `saveOrder()` loads the new list, then shows "Your habits have changed. Please try again."
+**If a habit was added or deleted on the website meanwhile, or got a new id by an edit,** Laravel answers `422`. `saveOrder()` loads the new list, then shows "Your habits have changed. Please try again."
 
 ## What happens when you delete a habit
 
@@ -175,7 +175,7 @@ The API cannot restore a habit. So the app waits with the real delete ([how UNDO
 | Tap on a box, then quickly **‹** | if the tick is saved before the old week arrives, the load after the tick wins: you stay on the same week. Tap **‹** again |
 | Tick on the Today tab, then quickly open Habits | the sheet does not wait for ticks, only for deletes and orders. It can show the old box until the next refresh |
 | Cancel while "Saving…" | the form closes, but the request goes on. The sheet does not wait for an add or edit either |
-| Habit edited or deleted on the website, then a tap on its old box | `404`: the box goes back, the new sheet loads, and "Something went wrong. Please try again." shows |
+| Habit deleted on the website, or edited there and given a new id, then a tap on its old box | `404`: the box goes back, the new sheet loads, and "Something went wrong. Please try again." shows |
 | App open since yesterday, sheet not refreshed | coming back to the app refreshes it. If it stayed open, a tap changes the date of that box, now yesterday. Two days later Laravel says "This day is over.", and the sheet loads again |
 | The phone is in another time zone | the boxes follow India. The date above the title follows the phone |
 | The token no longer works (`401`) | back to the login screen |

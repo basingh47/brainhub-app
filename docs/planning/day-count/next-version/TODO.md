@@ -2,7 +2,7 @@
 
 Design: [README.md](README.md). Needs the website release with the new API first.
 
-- [ ] Live preview in the form ("Goa trip is in 38 days")
+- [ ] Live preview in the form (like "35 days left")
 - [ ] Colour: 8 colours in the form, coloured numbers on the cards
 - [ ] Pin to top, up to 3 dates
 - [ ] Reminder: every day or on a date, permission, cancel on log out. Uses the part built for daily tasks
