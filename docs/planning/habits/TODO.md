@@ -8,13 +8,14 @@ Nothing.
 
 ## To do
 
-### v2
+### v1
 
-Needs the new API in `brainhub-web` first.
+The API is built in `brainhub-web`, but not released yet. Endpoints: the hub's `docs/api/README.md`.
 
 - [ ] **Order:** show the habits in your own order, and change it
-- [ ] **Cross:** tap today: empty → ✓ → ✗ → empty
-- [ ] **Lock:** a day that is over cannot be changed
+- [ ] **Cross:** tap today: empty → ✓ → ✗ → empty. Also on the Today card, which now hides a habit with a ✗
+- [ ] **Lock:** only today and yesterday can be changed: use `can_change` of each box
+- [ ] **Edit:** new text in the form: new days count from today
 
 ## Completed
 
